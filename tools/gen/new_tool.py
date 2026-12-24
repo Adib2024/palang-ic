@@ -73,3 +73,10 @@ os.makedirs(f"{R}/{spec['slug']}", exist_ok=True)
 html = page('../', spec['title'], spec['desc'], spec['script'], tone, spec['icon'], spec['tkey'], spec['lkey'], body)
 open(f"{R}/{spec['slug']}/index.html", 'w').write(html)
 print('wrote', spec['slug'] + '/index.html')
+# Breadcrumb group and related tools (once the tool is in groups.py).
+try:
+    import nav
+    if spec['slug'] + '/' in nav.BY:
+        nav.apply(f"{R}/{spec['slug']}/index.html", spec['slug'] + '/')
+except StopIteration:
+    print('add the tool to tools/gen/groups.py, then run tools/gen/nav.py')

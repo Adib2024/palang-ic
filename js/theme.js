@@ -190,6 +190,17 @@
     if (media.addEventListener) media.addEventListener('change', follow); else if (media.addListener) media.addListener(follow);
   }
 
+  // The header's "All tools" menu (a <details>) closes on an outside click,
+  // Escape, or after following one of its links.
+  document.addEventListener('click', function (e) {
+    var open = document.querySelector('details.nav-menu[open]');
+    if (open && (!open.contains(e.target) || (e.target.closest && e.target.closest('.menu-panel a')))) open.removeAttribute('open');
+  });
+  document.addEventListener('keydown', function (e) {
+    var open = document.querySelector('details.nav-menu[open]');
+    if (e.key === 'Escape' && open) { open.removeAttribute('open'); var s = open.querySelector('summary'); if (s) s.focus(); }
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     apply();
     mountDisplayMenu();

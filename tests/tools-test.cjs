@@ -47,27 +47,29 @@ function inspectPdf(file) {
       // Dashboard
       await page.goto(origin + '/');
       const cards = await page.$$eval('.tool', (els) => els.map((e) => ({ href: e.getAttribute('href'), soon: e.classList.contains('soon') })));
-      check(`${label}: dashboard lists 31 tools`, () => {
-        assert.deepStrictEqual(cards.map((c) => c.href), [
-          'palang/', 'gabung-pdf/', 'pisah-pdf/', 'kecilkan-pdf/', 'ocr-pdf/', 'gambar-pdf/', 'pdf-gambar/', 'pdf-word/', 'pdf-excel/', 'pdf-powerpoint/', 'word-pdf/', 'tandatangan-pdf/', 'edit-pdf/', 'hitamkan-pdf/', 'buka-kunci-pdf/', 'lindungi-pdf/', 'buang-metadata/', 'imbas/', 'gambar-pasport/', 'watermark-pdf/', 'putar-pdf/', 'nombor-pdf/', 'potong-pdf/', 'isi-borang/', 'ratakan-pdf/', 'banding-pdf/', 'susun-pdf/', 'kecil-gambar/', 'tukar-gambar/', 'nota-gambar/', 'kolaj-gambar/',
-        ]);
+      check(`${label}: dashboard lists 31 tools, grouped`, () => {
+        assert.deepStrictEqual(cards.map((c) => c.href), ['gabung-pdf/', 'pisah-pdf/', 'susun-pdf/', 'putar-pdf/', 'potong-pdf/', 'tandatangan-pdf/', 'edit-pdf/', 'isi-borang/', 'watermark-pdf/', 'nombor-pdf/', 'gambar-pdf/', 'pdf-gambar/', 'pdf-word/', 'word-pdf/', 'pdf-excel/', 'pdf-powerpoint/', 'imbas/', 'kecilkan-pdf/', 'ocr-pdf/', 'banding-pdf/', 'palang/', 'hitamkan-pdf/', 'lindungi-pdf/', 'buka-kunci-pdf/', 'buang-metadata/', 'ratakan-pdf/', 'kecil-gambar/', 'tukar-gambar/', 'gambar-pasport/', 'nota-gambar/', 'kolaj-gambar/']);
         assert(cards.every((c) => !c.soon));
       });
+      const groups = await page.$$eval('.tool-group', (els) => els.map((e) => [e.dataset.group, e.querySelectorAll('.tool').length]));
+      check(`${label}: six titled groups`, () => assert.deepStrictEqual(groups, [['organize', 5], ['edit', 5], ['convert', 7], ['optimize', 3], ['security', 6], ['image', 5]]));
       const pops = await page.$$eval('.tool.popular', (els) => els.map((e) => e.getAttribute('href')));
-      const hero = await page.$$eval('.tool.hero-tool', (els) => els.map((e) => e.getAttribute('href')));
-      check(`${label}: Palang IC, Merge and Sign are highlighted as Popular`, () => {
-        assert.deepStrictEqual(pops, ['palang/', 'gabung-pdf/', 'tandatangan-pdf/']);
-        assert.deepStrictEqual(hero, ['palang/']);
+      const shortcuts = await page.$$eval('.shortcuts a', (els) => els.map((e) => e.getAttribute('href')));
+      check(`${label}: Palang IC, Merge and Sign are highlighted; four shortcuts in the hero`, () => {
+        assert.deepStrictEqual(pops, ['gabung-pdf/', 'tandatangan-pdf/', 'palang/']);
+        assert.deepStrictEqual(shortcuts, ['palang/', 'gabung-pdf/', 'tandatangan-pdf/', 'kecilkan-pdf/']);
       });
       await page.click('.chip[data-cat="edit"]');
       const shown = await page.$$eval('.tool', (els) => els.filter((e) => !e.hidden).map((e) => e.getAttribute('href')));
-      check(`${label}: category chip filters the tools`, () => {
-        assert.deepStrictEqual(shown, ['edit-pdf/', 'watermark-pdf/', 'putar-pdf/', 'nombor-pdf/', 'potong-pdf/', 'isi-borang/', 'ratakan-pdf/', 'banding-pdf/', 'nota-gambar/']);
+      const visibleGroups = await page.$$eval('.tool-group', (els) => els.filter((e) => !e.hidden).map((e) => e.dataset.group));
+      check(`${label}: category chip filters the tools and hides the other groups`, () => {
+        assert.deepStrictEqual(shown, ['tandatangan-pdf/', 'edit-pdf/', 'isi-borang/', 'watermark-pdf/', 'nombor-pdf/']);
+        assert.deepStrictEqual(visibleGroups, ['edit']);
       });
       await page.click('.chip[data-cat="security"]');
       const secure = await page.$$eval('.tool', (els) => els.filter((e) => !e.hidden).map((e) => e.getAttribute('href')));
       check(`${label}: security chip shows the security tools`, () => {
-        assert.deepStrictEqual(secure, ['palang/', 'tandatangan-pdf/', 'hitamkan-pdf/', 'buka-kunci-pdf/', 'lindungi-pdf/', 'buang-metadata/']);
+        assert.deepStrictEqual(secure, ['palang/', 'hitamkan-pdf/', 'lindungi-pdf/', 'buka-kunci-pdf/', 'buang-metadata/', 'ratakan-pdf/']);
       });
       await page.click('.chip[data-cat="all"]');
       const overflowHome = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

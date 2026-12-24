@@ -45,6 +45,10 @@ function filter() {
     card.hidden = !(inCat && hit);
     if (!card.hidden) shown++;
   }
+  // A group with nothing left to show is hidden as a whole (its heading too).
+  document.querySelectorAll('.tool-group').forEach((g) => {
+    g.hidden = !g.querySelector('.tool:not([hidden])');
+  });
   $('#noTools').hidden = shown > 0;
   $('#noTools').textContent = shown ? '' : tr('noTools', { q: $('#toolSearch').value.trim() });
   renderRecent();

@@ -1,6 +1,7 @@
 import sys
 sys.path.insert(0, sys.argv[2])  # usage: home.py OUT.html GEN_DIR
 from tools import TOOLS
+from groups import GROUPS, POPULAR as SHORTCUTS
 from parts import head, header, footer, ICONS, SHIELD
 root = ''
 def tool(href, tone, icon, tkey, dkey, soon=False):
@@ -16,21 +17,37 @@ def tool(href, tone, icon, tkey, dkey, soon=False):
           {extra}
         </{tag}>'''
 
-# Highlighted on the dashboard: a "Popular" badge; the first is a wide hero card.
+# Highlighted on the dashboard with a "Popular" badge.
 POPULAR = ['palang/', 'gabung-pdf/', 'tandatangan-pdf/']
-HERO = 'palang/'
+BY = {t[0]: t for t in TOOLS}
 
 def tool2(href, cat, tone, icon, tkey, dkey):
-    cls = f'tool tone-{tone}' + (' popular' if href in POPULAR else '') + (' hero-tool' if href == HERO else '')
+    cls = f'tool tone-{tone}' + (' popular' if href in POPULAR else '')
     badge = '\n            <em class="pop-badge" data-i18n="popular">Popular</em>' if href in POPULAR else ''
-    cta = '\n            <span class="go"><span data-i18n="heroStart">Start now</span> →</span>' if href == HERO else ''
     return f'''          <a class="{cls}" href="{href}" data-cat="{cat}">{badge}
             <span class="tool-icon solid" aria-hidden="true">{ICONS[icon]}</span>
             <span class="tool-body">
               <strong data-i18n="{tkey}"></strong>
               <span data-i18n="{dkey}"></span>
-            </span>{cta}
+            </span>
           </a>
+'''
+
+def group(gid, tone, tkey, dkey, hrefs):
+    cards = ''.join(tool2(*BY[h]) for h in hrefs)
+    return f'''        <section class="tool-group tone-{tone}" id="grp-{gid}" data-group="{gid}" aria-labelledby="grpT-{gid}">
+          <div class="group-head">
+            <h3 id="grpT-{gid}" data-i18n="{tkey}"></h3>
+            <p data-i18n="{dkey}"></p>
+          </div>
+          <div class="tool-grid">
+{cards}          </div>
+        </section>
+'''
+
+def shortcut(href):
+    _, cat, tone, icon, tkey, _d = BY[href]
+    return f'''        <a class="shortcut tone-{tone}" href="{href}"><span class="tool-icon solid" aria-hidden="true">{ICONS[icon]}</span><span data-i18n="{tkey}"></span></a>
 '''
 
 html = head(root, 'Pagewise — Document tools that keep your files private',
@@ -39,14 +56,22 @@ html = head(root, 'Pagewise — Document tools that keep your files private',
 <body>
 {header(root, 'tools')}
 
-  <section class="hero">
+  <section class="hero home-hero">
     <div class="container">
+      <p class="eyebrow">{SHIELD}<span data-i18n="pillLocal">100% on your device</span></p>
       <h1><span data-i18n="heroTitleA">All your document tools.</span> <span class="grad" data-i18n="heroTitleB">Zero uploads.</span></h1>
       <p class="lead" data-i18n="heroLead"></p>
+      <div class="hero-cta">
+        <a class="btn primary lg" href="#tools" data-i18n="heroBrowse">Browse all tools</a>
+        <a class="btn lg" href="aliran-kerja/" data-i18n="navAdvanced">Advanced mode</a>
+      </div>
+      <p class="shortcut-title" data-i18n="heroPopular">Popular</p>
+      <nav class="shortcuts" data-i18n-attr="aria-label:heroPopular" aria-label="Popular">
+{''.join(shortcut(h) for h in SHORTCUTS)}      </nav>
       <div class="pills">
-        <span class="pill">{SHIELD}<span data-i18n="pillLocal">100% on your device</span></span>
         <span class="pill">{SHIELD}<span data-i18n="pillFree">Free, no sign-up</span></span>
         <span class="pill">{SHIELD}<span data-i18n="pillOffline">Works offline</span></span>
+        <span class="pill">{SHIELD}<span data-i18n="pillCount">31 tools</span></span>
       </div>
     </div>
   </section>
@@ -63,17 +88,18 @@ html = head(root, 'Pagewise — Document tools that keep your files private',
           <kbd aria-hidden="true">/</kbd>
         </div>
         <div class="recent" id="recent" hidden></div>
-        <div class="cat-chips" role="toolbar" aria-label="Kategori">
+        <div class="cat-chips" role="toolbar" data-i18n-attr="aria-label:catLabel" aria-label="Categories">
           <button type="button" class="chip" data-cat="all" aria-pressed="true" data-i18n="catAll">All</button>
-          <button type="button" class="chip" data-cat="organize" aria-pressed="false" data-i18n="catOrganize">Organise</button>
-          <button type="button" class="chip" data-cat="optimize" aria-pressed="false" data-i18n="catOptimize">Optimise</button>
-          <button type="button" class="chip" data-cat="convert" aria-pressed="false" data-i18n="catConvert">Convert</button>
-          <button type="button" class="chip" data-cat="edit" aria-pressed="false" data-i18n="catEdit">Edit</button>
-          <button type="button" class="chip" data-cat="security" aria-pressed="false" data-i18n="catSecurity">Security</button>
+          <button type="button" class="chip" data-cat="organize" aria-pressed="false" data-i18n="catOrganize"></button>
+          <button type="button" class="chip" data-cat="edit" aria-pressed="false" data-i18n="catEdit"></button>
+          <button type="button" class="chip" data-cat="convert" aria-pressed="false" data-i18n="catConvert"></button>
+          <button type="button" class="chip" data-cat="optimize" aria-pressed="false" data-i18n="catOptimize"></button>
+          <button type="button" class="chip" data-cat="security" aria-pressed="false" data-i18n="catSecurity"></button>
+          <button type="button" class="chip" data-cat="image" aria-pressed="false" data-i18n="catImage"></button>
         </div>
         <p class="no-tools" id="noTools" role="status" hidden></p>
-        <div class="tool-grid">
-{''.join(tool2(*t) for t in TOOLS)}        </div>
+        <div class="tool-groups">
+{''.join(group(*g) for g in GROUPS)}        </div>
       </section>
 
       <section id="privacy" class="card why" aria-labelledby="privacyTitle">

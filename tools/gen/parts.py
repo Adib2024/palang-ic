@@ -56,6 +56,11 @@ def header(root, current=''):
   </header>'''
 
 def footer(root):
+    from nav import footer as nav_footer  # column footer built from groups.py
+    return nav_footer(root)
+
+
+def _old_footer(root):
     return f'''  <footer class="site-footer">
     <div class="container footer-inner">
       <div>
@@ -246,8 +251,10 @@ ICONS.update({
 ADV_LINK = '<a class="adv-link" href="{root}aliran-kerja/" data-i18n-attr="title:navAdvanced" title="Advanced mode">' + ICONS['flow'] + '<span data-i18n="navAdvanced">Advanced mode</span></a>'
 _header_orig = header
 def header(root, current=''):
-    """Header with the 'Mod Lanjutan' (workflows) button."""
-    h = _header_orig(root, current)
+    """Header with the tools menu and the 'Mod Lanjutan' (workflows) button."""
+    import re
+    from nav import menu
+    h = re.sub(r'      <nav class="nav-links"[\s\S]*?\n      </nav>', lambda m: menu(root), _header_orig(root, current), count=1)
     link = ADV_LINK.replace('{root}', root)
     if current == 'workflow':
         link = link.replace('class="adv-link"', 'class="adv-link" aria-current="page"')

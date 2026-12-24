@@ -52,4 +52,6 @@ for href, *_ in new:
     if f" {d} " not in s and f" {d} _site" not in s:
         s = s.replace(" _site/\n", f" {d} _site/\n", 1)
 open(p, 'w').write(s)
+import nav  # noqa: E402
+nav.main()
 print('registered', [n[0] for n in new], '- remember js/tool-catalog.js and i18n strings')

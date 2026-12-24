@@ -1,0 +1,17 @@
+"""Tool groups: the dashboard sections, the header menu, the footer and each
+tool page's breadcrumb and related tools all come from here.
+(id, tone, title key, description key, [tool hrefs in order])"""
+GROUPS = [
+    ('organize', 'rose', 'grpOrganize', 'grpOrganizeDesc', ['gabung-pdf/', 'pisah-pdf/', 'susun-pdf/', 'putar-pdf/', 'potong-pdf/']),
+    ('edit', 'violet', 'grpEdit', 'grpEditDesc', ['tandatangan-pdf/', 'edit-pdf/', 'isi-borang/', 'watermark-pdf/', 'nombor-pdf/']),
+    ('convert', 'amber', 'grpConvert', 'grpConvertDesc', ['gambar-pdf/', 'pdf-gambar/', 'pdf-word/', 'word-pdf/', 'pdf-excel/', 'pdf-powerpoint/', 'imbas/']),
+    ('optimize', 'emerald', 'grpOptimize', 'grpOptimizeDesc', ['kecilkan-pdf/', 'ocr-pdf/', 'banding-pdf/']),
+    ('security', 'indigo', 'grpSecurity', 'grpSecurityDesc', ['palang/', 'hitamkan-pdf/', 'lindungi-pdf/', 'buka-kunci-pdf/', 'buang-metadata/', 'ratakan-pdf/']),
+    ('image', 'sky', 'grpImage', 'grpImageDesc', ['kecil-gambar/', 'tukar-gambar/', 'gambar-pasport/', 'nota-gambar/', 'kolaj-gambar/']),
+]
+# Shortcuts in the dashboard hero.
+POPULAR = ['palang/', 'gabung-pdf/', 'tandatangan-pdf/', 'kecilkan-pdf/']
+
+
+def group_of(href):
+    return next(g for g in GROUPS if href in g[4])
