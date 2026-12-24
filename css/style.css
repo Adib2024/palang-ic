@@ -1433,3 +1433,5 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 @media (min-width: 700px) { .menu-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .menu-groups { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .menu-group a { font-size: .88rem; padding: 7px 8px; } }
+/* Small coloured text: a darker shade of the tone keeps it above 4.5:1 (light theme). */
+:root:not([data-theme="dark"]) .cmp-pick { color: color-mix(in srgb, var(--tone, var(--accent)) 72%, #000); }

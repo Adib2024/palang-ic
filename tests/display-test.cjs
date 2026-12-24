@@ -74,10 +74,10 @@ const OUT = path.resolve(process.argv[2] || path.join(__dirname, 'output'));
       await fp.goto(`${origin}/`);
       const first = await fp.evaluate(() => ({
         lang: document.documentElement.lang,
-        nav: document.querySelector('[data-i18n="navTools"]').textContent,
+        nav: document.querySelector('[data-i18n="navMenu"]').textContent,
         en: document.querySelector('[data-lang="en"]').getAttribute('aria-pressed'),
       }));
-      check(`${label}: a first-time visitor gets English, EN pressed`, () => assert.deepStrictEqual(first, { lang: 'en', nav: 'Tools', en: 'true' }));
+      check(`${label}: a first-time visitor gets English, EN pressed`, () => assert.deepStrictEqual(first, { lang: 'en', nav: 'All tools', en: 'true' }));
       got.length = 0;
       await fp.goto(`${origin}/word-pdf/`);
       await fp.waitForSelector('#stepsBar');
@@ -109,7 +109,7 @@ const OUT = path.resolve(process.argv[2] || path.join(__dirname, 'output'));
       });
       got.length = 0;
       await fp.goto(`${origin}/palang/`);
-      await fp.waitForFunction(() => document.querySelector('[data-i18n="navTools"]').textContent === 'Alat');
+      await fp.waitForFunction(() => document.querySelector('[data-i18n="navMenu"]').textContent === 'Semua alat');
       check(`${label}: the BM choice is remembered on the next page`, () => assert(got.includes('/js/i18n-ms.js')));
       await fresh.close();
 

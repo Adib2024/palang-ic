@@ -106,8 +106,9 @@ async function pixelDiff({ a, b }) {
 
       /* ---------- Header button ---------- */
       await page.goto(origin + '/palang/');
-      const linkVisible = await page.isVisible('.adv-link');
-      await page.click('.adv-link');
+      // Phones reach it from the header's tools menu instead of a separate button.
+      const linkVisible = await page.isVisible('.adv-link') || (await page.click('.nav-menu > summary'), await page.isVisible('.menu-foot a[href$="aliran-kerja/"]'));
+      await page.click(await page.isVisible('.adv-link') ? '.adv-link' : '.menu-foot a[href$="aliran-kerja/"]');
       await page.waitForURL(/aliran-kerja\/$/);
       check(`${label}: "Mod Lanjutan" header button opens workflows`, () => assert(linkVisible));
       await page.evaluate(() => localStorage.clear());
