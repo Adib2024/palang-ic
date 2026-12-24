@@ -1435,3 +1435,9 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 @media (max-width: 480px) { .menu-group a { font-size: .88rem; padding: 7px 8px; } }
 /* Small coloured text: a darker shade of the tone keeps it above 4.5:1 (light theme). */
 :root:not([data-theme="dark"]) .cmp-pick { color: color-mix(in srgb, var(--tone, var(--accent)) 72%, #000); }
+/* Very small phones (≤ 360 px): the tools menu needs the room, so the logo shows only its icon. */
+@media (max-width: 360px) {
+  .site-header .logo span { display: none; }
+  .site-header .nav { gap: 10px; }
+  .top-actions { gap: 6px; }
+}
