@@ -34,10 +34,11 @@ Live: https://adib2024.github.io/palang-ic/ (GitHub Pages from `main`).
 1. Strings: add `toolXTitle`, `toolXDesc`, `xLead`, … to **both** `js/i18n.js` (en) and `js/i18n-ms.js` (ms).
 2. Page: `python3 -I tools/gen/new_tool.py spec.json` (see docstring), then edit by hand. Pages are the source of truth.
 3. Script: `js/x.js` using `initPage`, `bindFileDrop`, `download`/`shareOrDownload`; expose `window.__x` for tests.
-4. Register: `python3 -I tools/gen/register.py '[["x/","cat","tone","icon","toolXTitle","toolXDesc","after/"]]' '["x.js"]'`
+4. Group: add the tool to `tools/gen/groups.py` (dashboard section, header menu, footer, breadcrumb, related tools; `tools/gen/nav.py` writes those blocks).
+5. Register: `python3 -I tools/gen/register.py '[["x/","cat","tone","icon","toolXTitle","toolXDesc","after/"]]' '["x.js"]'`
    (dashboard, share page, sw.js, deploy copy list). Then add it to `js/tool-catalog.js`, and quick picks/step name in `js/guide.js` if useful.
-5. Tests: add `tests/x-test.cjs` (pattern: `tests/phase2d-test.cjs`) to `tests/run-all.sh`; update the dashboard list in `tests/tools-test.cjs`.
-6. README rows (BM/EN table + dev structure).
+6. Tests: add `tests/x-test.cjs` (pattern: `tests/phase2d-test.cjs`) to `tests/run-all.sh`; update the dashboard list in `tests/tools-test.cjs`.
+7. README rows (BM/EN table + dev structure).
 
 ## Tests / CI
 - Accessibility: `tests/a11y-test.cjs` runs axe-core (WCAG 2.1 A+AA, vendored in `tests/vendor/axe/`, not deployed) on every page — new pages are picked up automatically; add a tool to its `LOADED` list if most controls appear only after a file is chosen.
