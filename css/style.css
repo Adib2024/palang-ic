@@ -1441,3 +1441,6 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
   .site-header .nav { gap: 10px; }
   .top-actions { gap: 6px; }
 }
+/* Long Malay words ("TANDATANGAN") at the largest text size on narrow phones. */
+.footer-head, .menu-head, .footer-col a, .menu-group a { overflow-wrap: anywhere; }
+@media (max-width: 400px) { .footer-head, .menu-head { letter-spacing: .02em; } }
