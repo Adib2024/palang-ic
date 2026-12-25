@@ -7,7 +7,7 @@ GROUPS = [
     ('convert', 'amber', 'grpConvert', 'grpConvertDesc', ['gambar-pdf/', 'pdf-gambar/', 'pdf-word/', 'word-pdf/', 'pdf-excel/', 'pdf-powerpoint/', 'imbas/']),
     ('optimize', 'emerald', 'grpOptimize', 'grpOptimizeDesc', ['kecilkan-pdf/', 'ocr-pdf/', 'banding-pdf/']),
     ('security', 'indigo', 'grpSecurity', 'grpSecurityDesc', ['palang/', 'hitamkan-pdf/', 'lindungi-pdf/', 'buka-kunci-pdf/', 'buang-metadata/', 'ratakan-pdf/']),
-    ('image', 'sky', 'grpImage', 'grpImageDesc', ['kecil-gambar/', 'tukar-gambar/', 'gambar-pasport/', 'nota-gambar/', 'kolaj-gambar/']),
+    ('image', 'sky', 'grpImage', 'grpImageDesc', ['kecil-gambar/', 'tukar-gambar/', 'gambar-pasport/', 'nota-gambar/', 'kolaj-gambar/', 'kod-qr/']),
 ]
 # Shortcuts in the dashboard hero.
 POPULAR = ['palang/', 'gabung-pdf/', 'tandatangan-pdf/', 'kecilkan-pdf/']

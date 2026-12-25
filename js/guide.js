@@ -18,7 +18,7 @@ const STEP2 = {
   'nota-gambar': 'gsNote', 'kolaj-gambar': 'gsLayout',
 };
 // Pages that already guide the user their own way.
-const SKIP = new Set(['kecil-gambar', 'aliran-kerja', 'kongsi', 'palang']);
+const SKIP = new Set(['kecil-gambar', 'aliran-kerja', 'kongsi', 'palang', 'kod-qr']);
 
 /**
  * Quick picks: each sets several controls at once. Keys of `set`:

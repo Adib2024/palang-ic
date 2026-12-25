@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Privacy guarantee enforced by the browser: this page cannot open any
+       network connection, and loads code, styles, fonts and images only
+       from this site. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'none'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>QR Code Maker · Pagewise</title>
+  <meta name="description" content="Make a QR code for a link, text, Wi-Fi or bank details, save it as PNG or SVG, or stamp it on a PDF — right in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pagewise">
+  <meta property="og:title" content="QR Code Maker · Pagewise">
+  <meta property="og:description" content="Make a QR code for a link, text, Wi-Fi or bank details, save it as PNG or SVG, or stamp it on a PDF — right in your browser.">
+  <meta property="og:image" content="https://adib2024.github.io/palang-ic/icons/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/icon-192.png">
+  <link rel="preload" href="../fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+  <script type="module" src="../js/qrcode.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="30" height="30"><span>Pagewise</span></a>
+      <nav class="nav-links" aria-label="Main">
+        <details class="nav-menu">
+          <summary data-i18n-attr="aria-label:navMenuOpen,title:navMenuOpen" aria-label="Open the tools menu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-i18n="navMenu">All tools</span><svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="menu-panel">
+            <div class="menu-groups"><div class="menu-group tone-rose"><p class="menu-head" data-i18n="grpOrganize"></p><ul><li><a href="../gabung-pdf/" data-i18n="toolMergeTitle"></a></li><li><a href="../pisah-pdf/" data-i18n="toolSplitTitle"></a></li><li><a href="../susun-pdf/" data-i18n="toolOrganizeTitle"></a></li><li><a href="../putar-pdf/" data-i18n="toolRotateTitle"></a></li><li><a href="../potong-pdf/" data-i18n="toolCropTitle"></a></li></ul></div><div class="menu-group tone-violet"><p class="menu-head" data-i18n="grpEdit"></p><ul><li><a href="../tandatangan-pdf/" data-i18n="toolSignTitle"></a></li><li><a href="../edit-pdf/" data-i18n="toolEditTitle"></a></li><li><a href="../isi-borang/" data-i18n="toolFormsTitle"></a></li><li><a href="../watermark-pdf/" data-i18n="toolWmTitle"></a></li><li><a href="../nombor-pdf/" data-i18n="toolPnTitle"></a></li></ul></div><div class="menu-group tone-amber"><p class="menu-head" data-i18n="grpConvert"></p><ul><li><a href="../gambar-pdf/" data-i18n="toolImgPdfTitle"></a></li><li><a href="../pdf-gambar/" data-i18n="toolPdfImgTitle"></a></li><li><a href="../pdf-word/" data-i18n="toolWordTitle"></a></li><li><a href="../word-pdf/" data-i18n="toolO2pTitle"></a></li><li><a href="../pdf-excel/" data-i18n="toolExcelTitle"></a></li><li><a href="../pdf-powerpoint/" data-i18n="toolPptTitle"></a></li><li><a href="../imbas/" data-i18n="toolScanTitle"></a></li></ul></div><div class="menu-group tone-emerald"><p class="menu-head" data-i18n="grpOptimize"></p><ul><li><a href="../kecilkan-pdf/" data-i18n="toolCompressTitle"></a></li><li><a href="../ocr-pdf/" data-i18n="toolOcrTitle"></a></li><li><a href="../banding-pdf/" data-i18n="toolCompareTitle"></a></li></ul></div><div class="menu-group tone-indigo"><p class="menu-head" data-i18n="grpSecurity"></p><ul><li><a href="../palang/" data-i18n="toolPalangTitle"></a></li><li><a href="../hitamkan-pdf/" data-i18n="toolRedactTitle"></a></li><li><a href="../lindungi-pdf/" data-i18n="toolProtectTitle"></a></li><li><a href="../buka-kunci-pdf/" data-i18n="toolUnlockTitle"></a></li><li><a href="../buang-metadata/" data-i18n="toolMetaTitle"></a></li><li><a href="../ratakan-pdf/" data-i18n="toolFlatTitle"></a></li></ul></div><div class="menu-group tone-sky"><p class="menu-head" data-i18n="grpImage"></p><ul><li><a href="../kecil-gambar/" data-i18n="toolImgSmallTitle"></a></li><li><a href="../tukar-gambar/" data-i18n="toolImgConvTitle"></a></li><li><a href="../gambar-pasport/" data-i18n="toolPassportTitle"></a></li><li><a href="../nota-gambar/" data-i18n="toolNoteTitle"></a></li><li><a href="../kolaj-gambar/" data-i18n="toolCollageTitle"></a></li><li><a href="../kod-qr/" data-i18n="toolQrTitle"></a></li></ul></div></div>
+            <div class="menu-foot"><a href="../#tools" data-i18n="navMenuAll">See all tools on the home page →</a><a href="../aliran-kerja/" data-i18n="navAdvanced">Advanced mode</a></div>
+          </div>
+        </details>
+        <a class="nav-privacy" href="../privasi/" data-i18n="navPrivacy">Privacy</a>
+      </nav>
+      <div class="top-actions">
+        <a class="adv-link" href="../aliran-kerja/" data-i18n-attr="title:navAdvanced" title="Advanced mode"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="15" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6.5 9v3.5a2 2 0 0 0 2 2H14m-2.5-2.5L14 14.5 11.5 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 5h2.5M17.5 8h2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-i18n="navAdvanced">Advanced mode</span></a>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false"
+                data-i18n-attr="aria-label:themeToggle,title:themeToggle" aria-label="Switch light/dark theme">&#9790;</button>
+        <div class="lang" role="group" aria-label="Bahasa / Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ms" aria-pressed="false">BM</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero tool-hero tone-sky">
+    <div class="container">
+      <p class="crumbs"><a href="../" data-i18n="allTools">All tools</a> <span aria-hidden="true">/</span> <a href="../#grp-image" data-i18n="grpImage"></a></p>
+      <span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2z" fill="currentColor"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+      <h1 data-i18n="toolQrTitle">QR Code Maker</h1>
+      <p class="lead" data-i18n="qrLead"></p>
+    </div>
+  </section>
+
+  <main class="page">
+    <div class="container stack">
+      <section class="privacy">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10l-6 6Z"/></svg>
+        <strong data-i18n="privacyFiles">Your files are processed on your device only. Nothing is uploaded.</strong>
+      </section>
+
+      <div class="tool-layout qr-layout tone-sky" id="toolLayout">
+        <section class="card qr-input" aria-labelledby="qrInTitle">
+          <h2 id="qrInTitle"><span class="step">1</span><span data-i18n="qrContent">What goes in the code?</span></h2>
+          <fieldset class="segmented">
+            <legend class="sr-title" data-i18n="qrContent">What goes in the code?</legend>
+            <label><input type="radio" name="qrType" value="link" checked><span data-i18n="qrTypeLink">Link</span></label>
+            <label><input type="radio" name="qrType" value="text"><span data-i18n="qrTypeText">Text</span></label>
+            <label><input type="radio" name="qrType" value="wifi"><span data-i18n="qrTypeWifi">Wi-Fi</span></label>
+            <label><input type="radio" name="qrType" value="bank"><span data-i18n="qrTypeBank">Bank account</span></label>
+          </fieldset>
+          <div data-qr="link">
+            <label class="field"><span data-i18n="qrLink">Web address</span>
+              <input type="url" id="qrLink" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://"></label>
+          </div>
+          <div data-qr="text" hidden>
+            <label class="field"><span data-i18n="qrText">Text</span>
+              <textarea id="qrText" rows="5" maxlength="1500"></textarea></label>
+          </div>
+          <div data-qr="wifi" hidden>
+            <label class="field"><span data-i18n="qrSsid">Network name (SSID)</span>
+              <input type="text" id="qrSsid" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span data-i18n="qrWifiPass">Password</span>
+              <input type="text" id="qrWifiPass" autocomplete="off" spellcheck="false"></label>
+            <label class="field"><span data-i18n="qrWifiAuth">Security</span>
+              <select id="qrWifiAuth"><option value="WPA">WPA / WPA2 / WPA3</option><option value="WEP">WEP</option><option value="nopass" data-i18n="qrWifiOpen">None (open)</option></select></label>
+            <label class="check"><input type="checkbox" id="qrWifiHidden"><span data-i18n="qrWifiHidden">Hidden network</span></label>
+          </div>
+          <div data-qr="bank" hidden>
+            <label class="field"><span data-i18n="qrBankName">Bank</span>
+              <input type="text" id="qrBank" autocomplete="off" data-i18n-attr="placeholder:qrBankPh" placeholder="e.g. Maybank"></label>
+            <label class="field"><span data-i18n="qrAccNo">Account number</span>
+              <input type="text" id="qrAcc" inputmode="numeric" autocomplete="off"></label>
+            <label class="field"><span data-i18n="qrAccName">Account holder</span>
+              <input type="text" id="qrHolder" autocomplete="off"></label>
+            <label class="field"><span data-i18n="qrRef">Reference (optional)</span>
+              <input type="text" id="qrRefText" autocomplete="off"></label>
+            <p class="note" data-i18n="qrBankNote"></p>
+          </div>
+          <p class="hint" id="qrCount"></p>
+        </section>
+
+        <aside class="card options qr-out" aria-labelledby="qrOutTitle">
+          <h2 id="qrOutTitle"><span class="step">2</span><span data-i18n="qrYours">Your QR code</span></h2>
+          <div class="qr-preview"><img id="qrPreview" alt="" data-i18n-attr="alt:qrPreviewAlt"><p class="qr-empty" id="qrEmpty" data-i18n="qrEmpty">Fill in the details to see your code.</p></div>
+          <p class="hint" id="qrInfo"></p>
+          <div class="qr-style">
+            <label class="field"><span data-i18n="qrEcc">Damage tolerance</span>
+              <select id="qrEcc"><option value="L" data-i18n="qrEccL">Low (smallest)</option><option value="M" selected data-i18n="qrEccM">Medium</option><option value="Q" data-i18n="qrEccQ">High</option><option value="H" data-i18n="qrEccH">Highest (for print)</option></select></label>
+            <label class="field"><span data-i18n="qrColour">Colour</span>
+              <input type="color" id="qrColour" value="#111827"></label>
+            <label class="field"><span data-i18n="qrSize">Image size</span>
+              <select id="qrSize"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select></label>
+          </div>
+          <div class="buttons">
+            <button type="button" class="primary" id="savePng" data-i18n="qrSavePng">Save PNG</button>
+            <button type="button" id="saveSvg" data-i18n="qrSaveSvg">Save SVG</button>
+            <button type="button" id="shareQr" data-i18n="pdfShare">Share</button>
+          </div>
+          <details class="advanced qr-pdf" id="qrPdfBox">
+            <summary data-i18n="qrOnPdf">Put it on a PDF</summary>
+            <label class="btn qr-pick"><input type="file" id="qrPdfFile" accept="application/pdf,.pdf"><span data-i18n="pdfChoose">Choose PDF</span></label>
+            <p class="hint" id="qrPdfName"></p>
+            <fieldset class="qr-pos-set">
+              <legend data-i18n="qrPosLabel">Position</legend>
+              <div class="pos-grid qr-pos"><label><input type="radio" name="qrPos" value="tl"><span data-i18n-attr="aria-label:qrPos_tl" aria-label="tl">◤</span></label><label><input type="radio" name="qrPos" value="tr"><span data-i18n-attr="aria-label:qrPos_tr" aria-label="tr">◥</span></label><label><input type="radio" name="qrPos" value="mc"><span data-i18n-attr="aria-label:qrPos_mc" aria-label="mc">●</span></label><label><input type="radio" name="qrPos" value="bl"><span data-i18n-attr="aria-label:qrPos_bl" aria-label="bl">◣</span></label><label><input type="radio" name="qrPos" value="br" checked><span data-i18n-attr="aria-label:qrPos_br" aria-label="br">◢</span></label></div>
+            </fieldset>
+            <label class="range"><span data-i18n="qrPdfSize">Size</span><output id="qrMmOut">30 mm</output>
+              <input type="range" id="qrMm" min="15" max="80" step="1" value="30"></label>
+            <fieldset class="segmented small">
+              <legend data-i18n="wmPages">Pages</legend>
+              <label><input type="radio" name="qrPages" value="first" checked><span data-i18n="qrFirstPage">First page</span></label>
+              <label><input type="radio" name="qrPages" value="all"><span data-i18n="wmAll">All</span></label>
+            </fieldset>
+            <button type="button" class="btn primary" id="saveQrPdf" disabled data-i18n="qrSavePdf">Save PDF with QR</button>
+          </details>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- related -->
+  <section class="related" aria-labelledby="relTitle">
+    <div class="container">
+      <h2 id="relTitle"><span data-i18n="relatedTitle">Related tools</span> · <a href="../#grp-image" data-i18n="grpImage"></a></h2>
+      <div class="related-grid">
+          <a class="rel-tool tone-sky" href="../kecil-gambar/"><span class="tool-icon solid" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14 4v6h6M10 20v-6H4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m14 10 5.5-5.5M10 14l-5.5 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="rel-body"><strong data-i18n="toolImgSmallTitle"></strong><span data-i18n="toolImgSmallDesc"></span></span></a>
+          <a class="rel-tool tone-sky" href="../tukar-gambar/"><span class="tool-icon solid" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 11.5 2.5-2.5 2 2 1.5-1.5 1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><rect x="12.5" y="11" width="9" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M14 6.5h4.5v3M17 8l1.5 1.5L20 8M10 17.5H5.5v-3M7 16l-1.5-1.5L4 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="rel-body"><strong data-i18n="toolImgConvTitle"></strong><span data-i18n="toolImgConvDesc"></span></span></a>
+          <a class="rel-tool tone-sky" href="../gambar-pasport/"><span class="tool-icon solid" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 18.5c.8-2.6 2.5-3.8 4.5-3.8s3.7 1.2 4.5 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="rel-body"><strong data-i18n="toolPassportTitle"></strong><span data-i18n="toolPassportDesc"></span></span></a>
+          <a class="rel-tool tone-sky" href="../nota-gambar/"><span class="tool-icon solid" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="15" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 8h6M5.5 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="m14.5 19.5 1-3.5 5.5-5.5 2.5 2.5-5.5 5.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="rel-body"><strong data-i18n="toolNoteTitle"></strong><span data-i18n="toolNoteDesc"></span></span></a>
+      </div>
+    </div>
+  </section>
+  <!-- /related -->
+
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="../"><img src="../icons/icon.svg" alt="" width="28" height="28"><span>Pagewise</span></a>
+        <p data-i18n="footerAboutText">Free document tools that work entirely in your browser. Your files never leave your device.</p>
+        <p class="footer-links"><a href="../privasi/" data-i18n="privacyPage">Privacy</a><a href="../aliran-kerja/" data-i18n="navAdvanced">Advanced mode</a><a href="https://github.com/Adib2024/palang-ic" rel="noopener">GitHub</a></p>
+      </div>
+      <nav class="footer-tools" data-i18n-attr="aria-label:footerTools" aria-label="Tools"><div class="footer-col"><p class="footer-head"><a href="../#grp-organize" data-i18n="grpOrganize"></a></p><ul><li><a href="../gabung-pdf/" data-i18n="toolMergeTitle"></a></li><li><a href="../pisah-pdf/" data-i18n="toolSplitTitle"></a></li><li><a href="../susun-pdf/" data-i18n="toolOrganizeTitle"></a></li><li><a href="../putar-pdf/" data-i18n="toolRotateTitle"></a></li><li><a href="../potong-pdf/" data-i18n="toolCropTitle"></a></li></ul></div><div class="footer-col"><p class="footer-head"><a href="../#grp-edit" data-i18n="grpEdit"></a></p><ul><li><a href="../tandatangan-pdf/" data-i18n="toolSignTitle"></a></li><li><a href="../edit-pdf/" data-i18n="toolEditTitle"></a></li><li><a href="../isi-borang/" data-i18n="toolFormsTitle"></a></li><li><a href="../watermark-pdf/" data-i18n="toolWmTitle"></a></li><li><a href="../nombor-pdf/" data-i18n="toolPnTitle"></a></li></ul></div><div class="footer-col"><p class="footer-head"><a href="../#grp-convert" data-i18n="grpConvert"></a></p><ul><li><a href="../gambar-pdf/" data-i18n="toolImgPdfTitle"></a></li><li><a href="../pdf-gambar/" data-i18n="toolPdfImgTitle"></a></li><li><a href="../pdf-word/" data-i18n="toolWordTitle"></a></li><li><a href="../word-pdf/" data-i18n="toolO2pTitle"></a></li><li><a href="../pdf-excel/" data-i18n="toolExcelTitle"></a></li><li><a href="../pdf-powerpoint/" data-i18n="toolPptTitle"></a></li><li><a href="../imbas/" data-i18n="toolScanTitle"></a></li></ul></div><div class="footer-col"><p class="footer-head"><a href="../#grp-optimize" data-i18n="grpOptimize"></a></p><ul><li><a href="../kecilkan-pdf/" data-i18n="toolCompressTitle"></a></li><li><a href="../ocr-pdf/" data-i18n="toolOcrTitle"></a></li><li><a href="../banding-pdf/" data-i18n="toolCompareTitle"></a></li></ul></div><div class="footer-col"><p class="footer-head"><a href="../#grp-security" data-i18n="grpSecurity"></a></p><ul><li><a href="../palang/" data-i18n="toolPalangTitle"></a></li><li><a href="../hitamkan-pdf/" data-i18n="toolRedactTitle"></a></li><li><a href="../lindungi-pdf/" data-i18n="toolProtectTitle"></a></li><li><a href="../buka-kunci-pdf/" data-i18n="toolUnlockTitle"></a></li><li><a href="../buang-metadata/" data-i18n="toolMetaTitle"></a></li><li><a href="../ratakan-pdf/" data-i18n="toolFlatTitle"></a></li></ul></div><div class="footer-col"><p class="footer-head"><a href="../#grp-image" data-i18n="grpImage"></a></p><ul><li><a href="../kecil-gambar/" data-i18n="toolImgSmallTitle"></a></li><li><a href="../tukar-gambar/" data-i18n="toolImgConvTitle"></a></li><li><a href="../gambar-pasport/" data-i18n="toolPassportTitle"></a></li><li><a href="../nota-gambar/" data-i18n="toolNoteTitle"></a></li><li><a href="../kolaj-gambar/" data-i18n="toolCollageTitle"></a></li><li><a href="../kod-qr/" data-i18n="toolQrTitle"></a></li></ul></div></nav>
+    </div>
+    <div class="container footer-bottom">
+      <p data-i18n="footerGov">Not an official government site.</p>
+      <p data-i18n="footerOpen">Open source (MIT)</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -35,6 +35,7 @@
 | **Word/Excel → PDF** (ringkas / simple): .docx (teks, tajuk, senarai, jadual, gambar) dan .xlsx (setiap helaian sebagai jadual) / .docx (text, headings, lists, tables, pictures) and .xlsx (each sheet as a grid) | ✅ `word-pdf/` |
 | **Kecilkan Gambar / Compress Images**: preset (borang ≤ 200 KB, WhatsApp, e-mel, pasport, laman web), had saiz/dimensi/kualiti sendiri, JPG/PNG/WebP, putar & potong, banding sebelum/selepas, tampal, buang EXIF / presets, custom size/dimension/quality, JPG/PNG/WebP, rotate & crop, before/after compare, paste, strips EXIF | ✅ `kecil-gambar/` |
 | **Tukar Gambar / Convert Images**: JPG / PNG / WebP pada saiz penuh, termasuk HEIC iPhone, banyak sekali gus (ZIP) / at full size, incl. iPhone HEIC, many at once (ZIP) | ✅ `tukar-gambar/` |
+| **Kod QR / QR Code Maker**: pautan, teks, Wi-Fi, akaun bank; PNG / SVG / cop pada PDF / link, text, Wi-Fi, bank details; PNG / SVG / stamp on a PDF | ✅ `kod-qr/` |
 | **Nota Gambar / Image Notes**: tulis nota, anak panah, kotak & sorotan pada gambar slip gaji, bil, resit; buat asal/ulang; JPG saiz penuh / write notes, arrows, boxes & highlights on photos of pay slips, bills, receipts; undo/redo; full-size JPG | ✅ `nota-gambar/` |
 | **Kolaj Gambar / Photo Collage**: 2, 4, 6 atau 9 gambar setiap muka A4 (menegak/melintang), gambar penuh atau penuhkan kotak; PDF atau JPG / 2, 4, 6 or 9 photos per A4 page (portrait/landscape), whole photo or fill; PDF or JPG | ✅ `kolaj-gambar/` |
 
@@ -258,6 +259,7 @@ js/collage.js                                   Photo Collage (several photos pe
 js/flatten.js, pdf-flatten.js                   Flatten PDF (form fields, annotation appearances, picture mode)
 js/undo.js                                      undo/redo steps + buttons for the page editors
 js/office2pdf.js, office-read.js, office-layout.js, unzip.js   Word/Excel → PDF (read OOXML, lay out with pdf-lib)
+js/qr.js, qrcode.js                             QR Code Maker (own QR encoder, PNG/SVG/PDF)
 js/guide.js                                     steps bar, quick picks and phone save bar for every tool page
 js/ocr-core.js, pdf-stamps.js                   shared OCR engine + text layer; shared watermark/page-number stamps
 vendor/fonts/                                   Google Fonts (OFL/Apache), static + Latin subset (tools/build-fonts.py); licences in vendor/fonts/licenses/

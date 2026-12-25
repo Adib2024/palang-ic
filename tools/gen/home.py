@@ -71,7 +71,7 @@ html = head(root, 'Pagewise — Document tools that keep your files private',
       <div class="pills">
         <span class="pill">{SHIELD}<span data-i18n="pillFree">Free, no sign-up</span></span>
         <span class="pill">{SHIELD}<span data-i18n="pillOffline">Works offline</span></span>
-        <span class="pill">{SHIELD}<span data-i18n="pillCount">31 tools</span></span>
+        <span class="pill">{SHIELD}<span data-i18n="pillCount">32 tools</span></span>
       </div>
     </div>
   </section>

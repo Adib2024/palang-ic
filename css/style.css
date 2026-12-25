@@ -1444,3 +1444,23 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 /* Long Malay words ("TANDATANGAN") at the largest text size on narrow phones. */
 .footer-head, .menu-head, .footer-col a, .menu-group a { overflow-wrap: anywhere; }
 @media (max-width: 400px) { .footer-head, .menu-head { letter-spacing: .02em; } }
+
+/* ---------- QR Code Maker ---------- */
+@media (min-width: 980px) {
+  .tool-layout.qr-layout:not(.sign-layout):not(.narrow):not(.wf-layout):not(.wf-runner):not(.is-empty) { grid-template-columns: minmax(0, 1fr) 380px; }
+  .tool-layout.qr-layout:not(.sign-layout):not(.narrow):not(.wf-layout):not(.wf-runner) > .options { order: 0; }
+}
+.qr-input textarea { width: 100%; min-height: 120px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); font: inherit; resize: vertical; }
+.qr-input [data-qr] { margin-top: 14px; }
+.qr-preview { display: grid; place-items: center; aspect-ratio: 1; margin: 4px 0 8px; border-radius: 16px; background: #fff; border: 1px solid var(--border); overflow: hidden; }
+.qr-preview img { width: 88%; height: auto; image-rendering: pixelated; }
+.qr-empty { margin: 0; padding: 24px; text-align: center; color: #5b6478; font-weight: 600; }
+.qr-style { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.qr-style .field:first-child { grid-column: 1 / -1; }
+.qr-style input[type="color"] { width: 100%; min-height: 44px; padding: 2px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); }
+.qr-pdf { margin-top: 16px; }
+.qr-pdf .qr-pick { margin-bottom: 6px; }
+.qr-pos { grid-template-columns: repeat(3, 44px); }
+.qr-pos label:nth-child(3) { grid-column: 2; }
+.qr-pos label:nth-child(4) { grid-column: 1; }
+.qr-pdf #saveQrPdf { width: 100%; margin-top: 10px; }
