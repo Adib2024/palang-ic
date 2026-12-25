@@ -1486,3 +1486,33 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 .bm-empty { margin: 12px 0 0; padding: 18px; border: 1px dashed var(--border-strong); border-radius: 12px; text-align: center; color: var(--muted); }
 .bm-add { margin-top: 12px; }
 .bm-suggest { width: 100%; min-height: 50px; margin-bottom: 6px; }
+
+/* ---------- Tool pages: uniform polish ---------- */
+/* Privacy note: a slim strip, centred under the title area. */
+.page .privacy { align-items: center; justify-content: center; padding: 9px 14px; font-size: .88rem; border-radius: 999px; text-align: left; }
+.page .privacy svg { width: 18px; height: 18px; margin-top: 0; }
+@media (max-width: 600px) { .page .privacy { border-radius: 14px; justify-content: flex-start; } }
+
+/* Upload area: tinted with the tool's colour, icon in a soft circle. */
+.tool-layout .dropzone {
+  background: color-mix(in srgb, var(--tone-bg, var(--accent-soft)) 55%, var(--surface));
+  border-color: color-mix(in srgb, var(--tone, var(--accent)) 35%, var(--border-strong));
+}
+.tool-layout .dropzone > svg {
+  box-sizing: content-box; width: 30px; height: 30px; padding: 14px; border-radius: 50%;
+  background: var(--surface); box-shadow: var(--shadow-sm);
+}
+.tool-layout.is-empty .dropzone { padding: 56px 16px; }
+.tool-layout .dropzone p strong { color: var(--text); font-size: 1.05rem; }
+.tool-layout .dropzone.over { background: var(--tone-bg, var(--accent-soft)); border-color: var(--tone, var(--accent)); border-style: solid; }
+.tool-layout:not(.is-empty) .dropzone > svg { padding: 0; background: none; box-shadow: none; width: 22px; height: 22px; }
+
+/* Card headings and the settings panel: one rhythm everywhere. */
+.tool-layout .card > h2 { font-size: 1.02rem; margin-bottom: 14px; }
+.tool-layout .options > h2 { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.tool-layout .options > fieldset + fieldset,
+.tool-layout .options > .field + fieldset,
+.tool-layout .options > fieldset + .field { margin-top: 4px; }
+.tool-layout .options .buttons { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.tool-layout .options .buttons .primary { box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 28%, transparent); }
+.file-card { border-radius: 14px; }

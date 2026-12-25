@@ -54,4 +54,5 @@ for href, *_ in new:
 open(p, 'w').write(s)
 # Menu, footer, breadcrumbs, related tools (a fresh process: tools.py has changed).
 subprocess.run(['python3', '-I', G + '/nav.py'], check=True)
+subprocess.run(['python3', '-I', G + '/seo.py'], check=True)
 print('registered', [n[0] for n in new], '- remember js/tool-catalog.js and i18n strings')

@@ -2,7 +2,6 @@
 import { applyI18n, loadLang } from './i18n.js';
 import * as store from './storage.js';
 import { registerServiceWorker } from './pwa.js';
-import { deliverInbox } from './handoff.js';
 
 /**
  * @param {(lang: string) => void} [onLang] called after every language change
@@ -35,7 +34,8 @@ export function initPage(onLang) {
   registerServiceWorker();
   // Files handed over from another tool or app: give them to this tool once
   // its own setup (which runs right after initPage) is done.
-  setTimeout(() => { deliverInbox().catch(() => {}); }, 0);
+  // (Only fetched when a file is actually waiting.)
+  if (/[?&]from=inbox/.test(location.search)) setTimeout(() => { import('./handoff.js').then((m) => m.deliverInbox()).catch(() => {}); }, 0);
   // Steps bar, quick picks and the phone save bar, once the tool has set its
   // controls up.
   // Loaded separately so the tool itself is ready first (helps older phones).

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /palang-ic/kongsi/
+
+Sitemap: https://adib2024.github.io/palang-ic/sitemap.xml
