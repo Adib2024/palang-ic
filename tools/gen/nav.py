@@ -22,7 +22,8 @@ CARET = '<svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9
 
 
 def links(root, hrefs, cls=''):
-    return ''.join(f'<li><a{cls} href="{root}{h}" data-i18n="{BY[h][4]}"></a></li>' for h in hrefs)
+    # A tool listed in groups.py but not registered yet is left out until it is.
+    return ''.join(f'<li><a{cls} href="{root}{h}" data-i18n="{BY[h][4]}"></a></li>' for h in hrefs if h in BY)
 
 
 def menu(root):
@@ -64,7 +65,7 @@ def footer(root):
 def related(href):
     from parts import ICONS
     gid, tone, tkey, _d, hrefs = group_of(href)
-    others = [h for h in hrefs if h != href][:4]
+    others = [h for h in hrefs if h != href and h in BY][:4]
     cards = ''.join(
         f'''
           <a class="rel-tool tone-{BY[h][2]}" href="../{h}"><span class="tool-icon solid" aria-hidden="true">{ICONS[BY[h][3]]}</span><span class="rel-body"><strong data-i18n="{BY[h][4]}"></strong><span data-i18n="{BY[h][5]}"></span></span></a>'''

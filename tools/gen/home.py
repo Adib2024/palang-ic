@@ -34,7 +34,7 @@ def tool2(href, cat, tone, icon, tkey, dkey):
 '''
 
 def group(gid, tone, tkey, dkey, hrefs):
-    cards = ''.join(tool2(*BY[h]) for h in hrefs)
+    cards = ''.join(tool2(*BY[h]) for h in hrefs if h in BY)
     return f'''        <section class="tool-group tone-{tone}" id="grp-{gid}" data-group="{gid}" aria-labelledby="grpT-{gid}">
           <div class="group-head">
             <h3 id="grpT-{gid}" data-i18n="{tkey}"></h3>
@@ -71,7 +71,7 @@ html = head(root, 'Pagewise — Document tools that keep your files private',
       <div class="pills">
         <span class="pill">{SHIELD}<span data-i18n="pillFree">Free, no sign-up</span></span>
         <span class="pill">{SHIELD}<span data-i18n="pillOffline">Works offline</span></span>
-        <span class="pill">{SHIELD}<span data-i18n="pillCount">32 tools</span></span>
+        <span class="pill">{SHIELD}<span data-i18n="pillCount">33 tools</span></span>
       </div>
     </div>
   </section>

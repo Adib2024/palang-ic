@@ -2,7 +2,7 @@
 tool page's breadcrumb and related tools all come from here.
 (id, tone, title key, description key, [tool hrefs in order])"""
 GROUPS = [
-    ('organize', 'rose', 'grpOrganize', 'grpOrganizeDesc', ['gabung-pdf/', 'pisah-pdf/', 'susun-pdf/', 'putar-pdf/', 'potong-pdf/']),
+    ('organize', 'rose', 'grpOrganize', 'grpOrganizeDesc', ['gabung-pdf/', 'pisah-pdf/', 'susun-pdf/', 'putar-pdf/', 'potong-pdf/', 'bookmark-pdf/']),
     ('edit', 'violet', 'grpEdit', 'grpEditDesc', ['tandatangan-pdf/', 'edit-pdf/', 'isi-borang/', 'watermark-pdf/', 'nombor-pdf/']),
     ('convert', 'amber', 'grpConvert', 'grpConvertDesc', ['gambar-pdf/', 'pdf-gambar/', 'pdf-word/', 'word-pdf/', 'pdf-excel/', 'pdf-powerpoint/', 'imbas/']),
     ('optimize', 'emerald', 'grpOptimize', 'grpOptimizeDesc', ['kecilkan-pdf/', 'ocr-pdf/', 'banding-pdf/']),

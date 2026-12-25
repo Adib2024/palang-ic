@@ -47,12 +47,12 @@ function inspectPdf(file) {
       // Dashboard
       await page.goto(origin + '/');
       const cards = await page.$$eval('.tool', (els) => els.map((e) => ({ href: e.getAttribute('href'), soon: e.classList.contains('soon') })));
-      check(`${label}: dashboard lists 32 tools, grouped`, () => {
-        assert.deepStrictEqual(cards.map((c) => c.href), ['gabung-pdf/', 'pisah-pdf/', 'susun-pdf/', 'putar-pdf/', 'potong-pdf/', 'tandatangan-pdf/', 'edit-pdf/', 'isi-borang/', 'watermark-pdf/', 'nombor-pdf/', 'gambar-pdf/', 'pdf-gambar/', 'pdf-word/', 'word-pdf/', 'pdf-excel/', 'pdf-powerpoint/', 'imbas/', 'kecilkan-pdf/', 'ocr-pdf/', 'banding-pdf/', 'palang/', 'hitamkan-pdf/', 'lindungi-pdf/', 'buka-kunci-pdf/', 'buang-metadata/', 'ratakan-pdf/', 'kecil-gambar/', 'tukar-gambar/', 'gambar-pasport/', 'nota-gambar/', 'kolaj-gambar/', 'kod-qr/']);
+      check(`${label}: dashboard lists 33 tools, grouped`, () => {
+        assert.deepStrictEqual(cards.map((c) => c.href), ['gabung-pdf/', 'pisah-pdf/', 'susun-pdf/', 'putar-pdf/', 'potong-pdf/', 'bookmark-pdf/', 'tandatangan-pdf/', 'edit-pdf/', 'isi-borang/', 'watermark-pdf/', 'nombor-pdf/', 'gambar-pdf/', 'pdf-gambar/', 'pdf-word/', 'word-pdf/', 'pdf-excel/', 'pdf-powerpoint/', 'imbas/', 'kecilkan-pdf/', 'ocr-pdf/', 'banding-pdf/', 'palang/', 'hitamkan-pdf/', 'lindungi-pdf/', 'buka-kunci-pdf/', 'buang-metadata/', 'ratakan-pdf/', 'kecil-gambar/', 'tukar-gambar/', 'gambar-pasport/', 'nota-gambar/', 'kolaj-gambar/', 'kod-qr/']);
         assert(cards.every((c) => !c.soon));
       });
       const groups = await page.$$eval('.tool-group', (els) => els.map((e) => [e.dataset.group, e.querySelectorAll('.tool').length]));
-      check(`${label}: six titled groups`, () => assert.deepStrictEqual(groups, [['organize', 5], ['edit', 5], ['convert', 7], ['optimize', 3], ['security', 6], ['image', 6]]));
+      check(`${label}: six titled groups`, () => assert.deepStrictEqual(groups, [['organize', 6], ['edit', 5], ['convert', 7], ['optimize', 3], ['security', 6], ['image', 6]]));
       const pops = await page.$$eval('.tool.popular', (els) => els.map((e) => e.getAttribute('href')));
       const shortcuts = await page.$$eval('.shortcuts a', (els) => els.map((e) => e.getAttribute('href')));
       check(`${label}: Palang IC, Merge and Sign are highlighted; four shortcuts in the hero`, () => {
