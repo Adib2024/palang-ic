@@ -4,7 +4,7 @@ tool page's breadcrumb and related tools all come from here.
 GROUPS = [
     ('organize', 'rose', 'grpOrganize', 'grpOrganizeDesc', ['gabung-pdf/', 'pisah-pdf/', 'susun-pdf/', 'putar-pdf/', 'potong-pdf/', 'saiz-kertas/', 'buang-kosong/', 'bookmark-pdf/']),
     ('edit', 'violet', 'grpEdit', 'grpEditDesc', ['tandatangan-pdf/', 'edit-pdf/', 'isi-borang/', 'watermark-pdf/', 'nombor-pdf/']),
-    ('convert', 'amber', 'grpConvert', 'grpConvertDesc', ['gambar-pdf/', 'pdf-gambar/', 'pdf-word/', 'word-pdf/', 'pdf-excel/', 'pdf-powerpoint/', 'imbas/']),
+    ('convert', 'amber', 'grpConvert', 'grpConvertDesc', ['gambar-pdf/', 'pdf-gambar/', 'ekstrak-gambar/', 'pdf-word/', 'word-pdf/', 'pdf-excel/', 'pdf-powerpoint/', 'imbas/']),
     ('optimize', 'emerald', 'grpOptimize', 'grpOptimizeDesc', ['kecilkan-pdf/', 'ocr-pdf/', 'banding-pdf/']),
     ('security', 'indigo', 'grpSecurity', 'grpSecurityDesc', ['palang/', 'hitamkan-pdf/', 'lindungi-pdf/', 'buka-kunci-pdf/', 'buang-metadata/', 'ratakan-pdf/']),
     ('image', 'sky', 'grpImage', 'grpImageDesc', ['kecil-gambar/', 'tukar-gambar/', 'gambar-pasport/', 'nota-gambar/', 'kolaj-gambar/', 'kod-qr/']),

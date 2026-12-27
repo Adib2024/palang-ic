@@ -54,6 +54,7 @@ const LOADED = [
   ['pdf-word/', '#pickFiles', 'pdf'],
   ['buang-kosong/', '#pickFiles', 'pdf'],
   ['saiz-kertas/', '#pickFiles', 'pdf'],
+  ['ekstrak-gambar/', '#pickFiles', 'pdf'],
   ['bookmark-pdf/', '#pickFiles', 'pdf'],
 ];
 

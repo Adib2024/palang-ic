@@ -34,6 +34,7 @@
 | **Gambar Pasport / Passport Photo**: 35×50 mm (Malaysia), 35×45 mm atau saiz sendiri; zum, alih, cerahkan latar; helaian cetak 4R (JPG) / A4 (PDF) / custom size; zoom, move, whiten background; 4R (JPG) / A4 (PDF) print sheets | ✅ `gambar-pasport/` |
 | **Tandatangan PDF / Sign PDF**: lukis, taip atau gambar tandatangan; letak, alih, ubah saiz; teks & tarikh / draw, type or upload; place, move, resize; text & date | ✅ `tandatangan-pdf/` |
 | **PDF → Gambar / PDF → Images**: JPG/PNG, pilih resolusi & muka surat / pick resolution & pages | ✅ `pdf-gambar/` |
+| **Ekstrak Gambar dari PDF / Extract Images**: keluarkan foto pada resolusi asal, JPG/PNG / pull photos out at original resolution | ✅ `ekstrak-gambar/` |
 | **PDF → Word / Excel / PowerPoint** (ringkas / simple): teks, perenggan, tajuk, jadual mudah; imbasan jadi gambar / text, paragraphs, headings, simple tables; scans become pictures | ✅ `pdf-word/` `pdf-excel/` `pdf-powerpoint/` |
 | **Word/Excel → PDF** (ringkas / simple): .docx (teks, tajuk, senarai, jadual, gambar) dan .xlsx (setiap helaian sebagai jadual) / .docx (text, headings, lists, tables, pictures) and .xlsx (each sheet as a grid) | ✅ `word-pdf/` |
 | **Kecilkan Gambar / Compress Images**: preset (borang ≤ 200 KB, WhatsApp, e-mel, pasport, laman web), had saiz/dimensi/kualiti sendiri, JPG/PNG/WebP, putar & potong, banding sebelum/selepas, tampal, buang EXIF / presets, custom size/dimension/quality, JPG/PNG/WebP, rotate & crop, before/after compare, paste, strips EXIF | ✅ `kecil-gambar/` |
@@ -262,6 +263,7 @@ js/collage.js                                   Photo Collage (several photos pe
 js/flatten.js, pdf-flatten.js                   Flatten PDF (form fields, annotation appearances, picture mode)
 js/undo.js                                      undo/redo steps + buttons for the page editors
 js/office2pdf.js, office-read.js, office-layout.js, unzip.js   Word/Excel → PDF (read OOXML, lay out with pdf-lib)
+js/extract-images.js                            Extract Images (pdf.js operator list, no re-render)
 js/resize.js, resize-core.js                    Resize PDF Pages (vector, keeps rotation)
 js/blank.js                                     Remove Blank Pages (ink share + text check)
 js/bookmarks.js, pdf-outline.js                 Bookmark PDF (read/suggest/write outlines)

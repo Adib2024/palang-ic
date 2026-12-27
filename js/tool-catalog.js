@@ -32,6 +32,7 @@ export const CATALOG = [
   { href: 'isi-borang/', key: 'toolFormsTitle', accepts: 'pdf', max: 1 },
   { href: 'buka-kunci-pdf/', key: 'toolUnlockTitle', accepts: 'pdf', max: 1 },
   { href: 'pdf-gambar/', key: 'toolPdfImgTitle', accepts: 'pdf', max: 1 },
+  { href: 'ekstrak-gambar/', key: 'toolExtractTitle', accepts: 'pdf', max: 1 },
   { href: 'pdf-word/', key: 'toolWordTitle', accepts: 'pdf', max: 1 },
   { href: 'pdf-excel/', key: 'toolExcelTitle', accepts: 'pdf', max: 1 },
   { href: 'pdf-powerpoint/', key: 'toolPptTitle', accepts: 'pdf', max: 1 },

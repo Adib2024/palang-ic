@@ -1551,3 +1551,8 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 .rs-preview { margin: 14px 0 0; display: grid; justify-items: center; gap: 8px; padding: 16px; border-radius: 14px; background: color-mix(in srgb, var(--tone-bg, var(--accent-soft)) 50%, var(--surface)); }
 .rs-preview canvas { max-width: 100%; height: auto; }
 .rs-preview figcaption { margin: 0; text-align: center; }
+
+/* ---------- Extract Images ---------- */
+.ex-grid .page-thumb { background: repeating-conic-gradient(#eef0f4 0 25%, #fff 0 50%) 0 0 / 14px 14px; }
+.ex-grid .page-thumb img { object-fit: contain; }
+.ex-grid .page-card:not(.selected) .page-thumb img { opacity: .5; }
