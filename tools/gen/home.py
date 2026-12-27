@@ -19,11 +19,15 @@ def tool(href, tone, icon, tkey, dkey, soon=False):
 
 # Highlighted on the dashboard with a "Popular" badge.
 POPULAR = ['palang/', 'gabung-pdf/', 'tandatangan-pdf/']
+# Added recently: a "New" badge so returning visitors notice them.
+# Drop a tool from this list after a release or two.
+NEW = ['kod-qr/', 'bookmark-pdf/', 'buang-kosong/', 'saiz-kertas/', 'ekstrak-gambar/']
 BY = {t[0]: t for t in TOOLS}
 
 def tool2(href, cat, tone, icon, tkey, dkey):
-    cls = f'tool tone-{tone}' + (' popular' if href in POPULAR else '')
-    badge = '\n            <em class="pop-badge" data-i18n="popular">Popular</em>' if href in POPULAR else ''
+    cls = f'tool tone-{tone}' + (' popular' if href in POPULAR else ' is-new' if href in NEW else '')
+    badge = ('\n            <em class="pop-badge" data-i18n="popular">Popular</em>' if href in POPULAR
+             else '\n            <em class="pop-badge new-badge" data-i18n="newBadge">New</em>' if href in NEW else '')
     return f'''          <a class="{cls}" href="{href}" data-cat="{cat}">{badge}
             <span class="tool-icon solid" aria-hidden="true">{ICONS[icon]}</span>
             <span class="tool-body">

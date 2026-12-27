@@ -1326,7 +1326,7 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 .tool-groups .tool .tool-icon svg { width: 24px; height: 24px; }
 .tool-groups .tool-body { gap: 3px; }
 .tool-groups .tool-body strong { font-size: 1rem; padding-right: 54px; }
-.tool-groups .tool:not(.popular) .tool-body strong { padding-right: 0; }
+.tool-groups .tool:not(.popular):not(.is-new) .tool-body strong { padding-right: 0; }
 .tool-groups .tool-body span { font-size: .86rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .tool-groups .pop-badge { top: 12px; right: 12px; font-size: .68rem; padding: 2px 8px; }
 .tool-groups a.tool:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
@@ -1556,3 +1556,7 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 .ex-grid .page-thumb { background: repeating-conic-gradient(#eef0f4 0 25%, #fff 0 50%) 0 0 / 14px 14px; }
 .ex-grid .page-thumb img { object-fit: contain; }
 .ex-grid .page-card:not(.selected) .page-thumb img { opacity: .5; }
+
+/* "New" badge: the same pill, in the brand colour rather than the group's. */
+.new-badge { background: var(--accent); color: #fff; }
+:root:not([data-theme="dark"]) .new-badge { color: #fff; }
