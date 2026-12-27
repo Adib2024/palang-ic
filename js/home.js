@@ -144,3 +144,28 @@ const relabelTips = mountTips();
 ready = true;
 filter();
 relabelTips();
+
+/* ---------- Open a file first, pick a tool after ---------- */
+// The files wait in the on-device inbox; the tool picker (kongsi/) shows only
+// the tools that accept them. Nothing leaves the device.
+async function openFiles(list) {
+  const files = [...list];
+  if (!files.length) return;
+  const { putInbox } = await import('./handoff.js');
+  await putInbox(files, 'home');
+  location.href = 'kongsi/';
+}
+$('#homeFiles').addEventListener('change', (e) => { openFiles(e.target.files); });
+const veil = $('#dropVeil');
+let depth = 0;
+const hasFiles = (e) => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+document.addEventListener('dragenter', (e) => { if (!hasFiles(e)) return; depth++; veil.hidden = false; });
+document.addEventListener('dragleave', () => { depth = Math.max(0, depth - 1); if (!depth) veil.hidden = true; });
+document.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+document.addEventListener('drop', (e) => {
+  if (!hasFiles(e)) return;
+  e.preventDefault();
+  depth = 0;
+  veil.hidden = true;
+  openFiles(e.dataTransfer.files);
+});

@@ -1524,3 +1524,15 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 .blank-grid .page-card.to-remove .card-caption { color: #be123c; font-weight: 700; }
 .blank-grid .page-select { accent-color: #e11d48; }
 [data-theme="dark"] .blank-grid .page-card.to-remove .card-caption { color: #fda4af; }
+
+/* Dashboard: open a file first */
+.hero-open:focus-within { outline: 3px solid var(--focus, var(--accent)); outline-offset: 2px; }
+.hero-drop-hint { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
+@media (hover: none) { .hero-drop-hint { display: none; } }
+.drop-veil {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 16%, transparent); backdrop-filter: blur(2px);
+  border: 4px dashed var(--accent);
+}
+.drop-veil[hidden] { display: none; }
+.drop-veil p { margin: 0; padding: 16px 26px; border-radius: 16px; background: var(--surface); color: var(--text); font-size: 1.2rem; font-weight: 700; box-shadow: var(--shadow); }

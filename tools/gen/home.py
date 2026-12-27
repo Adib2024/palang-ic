@@ -63,8 +63,10 @@ html = head(root, 'Pagewise — Document tools that keep your files private',
       <p class="lead" data-i18n="heroLead"></p>
       <div class="hero-cta">
         <a class="btn primary lg" href="#tools" data-i18n="heroBrowse">Browse all tools</a>
+        <label class="btn lg hero-open"><input type="file" id="homeFiles" multiple accept="application/pdf,.pdf,image/*,.heic,.heif,.docx,.xlsx,.pptx"><span data-i18n="heroOpen">Open a file</span></label>
         <a class="btn lg" href="aliran-kerja/" data-i18n="navAdvanced">Advanced mode</a>
       </div>
+      <p class="hero-drop-hint" data-i18n="heroDropHint">Or drop a file anywhere on this page — we'll show the tools that fit.</p>
       <p class="shortcut-title" data-i18n="heroPopular">Popular</p>
       <nav class="shortcuts" data-i18n-attr="aria-label:heroPopular" aria-label="Popular">
 {''.join(shortcut(h) for h in SHORTCUTS)}      </nav>
@@ -123,6 +125,7 @@ html = head(root, 'Pagewise — Document tools that keep your files private',
       </section>
     </div>
   </main>
+  <div class="drop-veil" id="dropVeil" hidden><p data-i18n="heroDropVeil">Drop to choose a tool</p></div>
 
 {footer(root)}
 </body>
