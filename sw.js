@@ -1,10 +1,12 @@
 // Offline cache for the app shell. It only ever caches this site's own
 // static files; user files never pass through here (they're never fetched).
-const VERSION = 'dokujaga-v40';
+const VERSION = 'dokujaga-v41';
 // Third-party libraries, the OCR engine and fonts (vendor/) change rarely and
 // are big, so they live in their own cache that survives app updates.
 const VENDOR_CACHE = 'dokujaga-vendor-1';
 const ASSETS = [
+  'buang-kosong/',
+  'buang-kosong/index.html',
   'bookmark-pdf/',
   'bookmark-pdf/index.html',
   'kod-qr/',
@@ -113,6 +115,7 @@ const ASSETS = [
   'js/image-loader.js',
   'js/pdf.js',
   'js/i18n.js',
+  'js/blank.js',
   'js/pdf-outline.js',
   'js/bookmarks.js',
   'js/qr.js',

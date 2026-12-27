@@ -1516,3 +1516,11 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 .tool-layout .options .buttons { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
 .tool-layout .options .buttons .primary { box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 28%, transparent); }
 .file-card { border-radius: 14px; }
+
+/* ---------- Remove Blank Pages ---------- */
+.blank-grid .page-card.to-remove { border-color: #e11d48; box-shadow: 0 0 0 2px #e11d48; }
+.blank-grid .page-card.to-remove .page-thumb { outline: none; }
+.blank-grid .page-card.to-remove .page-thumb img { opacity: .45; }
+.blank-grid .page-card.to-remove .card-caption { color: #be123c; font-weight: 700; }
+.blank-grid .page-select { accent-color: #e11d48; }
+[data-theme="dark"] .blank-grid .page-card.to-remove .card-caption { color: #fda4af; }

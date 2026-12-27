@@ -52,6 +52,8 @@ const LOADED = [
   ['edit-pdf/', '#pickFiles', 'pdf'],
   ['lindungi-pdf/', '#pickFiles', 'pdf'],
   ['pdf-word/', '#pickFiles', 'pdf'],
+  ['buang-kosong/', '#pickFiles', 'pdf'],
+  ['bookmark-pdf/', '#pickFiles', 'pdf'],
 ];
 
 (async () => {
