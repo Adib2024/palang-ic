@@ -15,3 +15,16 @@ POPULAR = ['palang/', 'gabung-pdf/', 'tandatangan-pdf/', 'kecilkan-pdf/']
 
 def group_of(href):
     return next(g for g in GROUPS if href in g[4])
+
+
+# "Related tools" under a page: the next step people usually need, when that
+# is not simply the rest of the tool's own group. Others use their group.
+RELATED = {
+    'palang/': ['kolaj-gambar/', 'kecil-gambar/', 'hitamkan-pdf/', 'gambar-pdf/'],
+    'imbas/': ['buang-kosong/', 'ocr-pdf/', 'kecilkan-pdf/', 'saiz-kertas/'],
+    'buang-kosong/': ['saiz-kertas/', 'kecilkan-pdf/', 'ocr-pdf/', 'susun-pdf/'],
+    'saiz-kertas/': ['buang-kosong/', 'kecilkan-pdf/', 'potong-pdf/', 'gabung-pdf/'],
+    'gambar-pasport/': ['kecil-gambar/', 'tukar-gambar/', 'kolaj-gambar/', 'palang/'],
+    'kolaj-gambar/': ['palang/', 'kecil-gambar/', 'gambar-pdf/', 'kecilkan-pdf/'],
+    'ocr-pdf/': ['pdf-word/', 'kecilkan-pdf/', 'bookmark-pdf/', 'imbas/'],
+}
