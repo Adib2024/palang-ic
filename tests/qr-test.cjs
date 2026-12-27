@@ -89,6 +89,17 @@ async function makePdf() {
       const wifi = decode((await save('#savePng')).path);
       check(`${label}: Wi-Fi QR uses the standard WIFI: format with escaping`, () => assert.strictEqual(wifi.text, 'WIFI:T:WPA;S:Rumah\\;Ali;P:p@ss\\:word;;'));
 
+      // WhatsApp: a local Malaysian number gets +60; the message is URL-encoded.
+      await pick('qrType', 'wa');
+      await page.fill('#qrWaPhone', '012-345 6789');
+      await page.fill('#qrWaMsg', 'Salam, saya nak tempah 2 kek');
+      const wa = decode((await save('#savePng')).path);
+      const nums = await page.evaluate(() => ['+65 9123 4567', '0060123456789', '12', ''].map(window.__qr.waNumber));
+      check(`${label}: WhatsApp QR opens a chat with the number and message`, () => {
+        assert.strictEqual(wa.text, 'https://wa.me/60123456789?text=Salam%2C%20saya%20nak%20tempah%202%20kek');
+        assert.deepStrictEqual(nums, ['6591234567', '60123456789', '', '']);
+      });
+
       // Bank details as text.
       await pick('qrType', 'bank');
       await page.fill('#qrBank', 'Maybank');

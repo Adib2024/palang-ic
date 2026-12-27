@@ -82,6 +82,7 @@
             <legend class="sr-title" data-i18n="qrContent">What goes in the code?</legend>
             <label><input type="radio" name="qrType" value="link" checked><span data-i18n="qrTypeLink">Link</span></label>
             <label><input type="radio" name="qrType" value="text"><span data-i18n="qrTypeText">Text</span></label>
+            <label><input type="radio" name="qrType" value="wa"><span>WhatsApp</span></label>
             <label><input type="radio" name="qrType" value="wifi"><span data-i18n="qrTypeWifi">Wi-Fi</span></label>
             <label><input type="radio" name="qrType" value="bank"><span data-i18n="qrTypeBank">Bank account</span></label>
           </fieldset>
@@ -92,6 +93,13 @@
           <div data-qr="text" hidden>
             <label class="field"><span data-i18n="qrText">Text</span>
               <textarea id="qrText" rows="5" maxlength="1500"></textarea></label>
+          </div>
+          <div data-qr="wa" hidden>
+            <label class="field"><span data-i18n="qrWaPhone">WhatsApp number</span>
+              <input type="tel" id="qrWaPhone" inputmode="tel" autocomplete="off" data-i18n-attr="placeholder:qrWaPh" placeholder="e.g. 012-345 6789"></label>
+            <label class="field"><span data-i18n="qrWaMsg">Ready-made message (optional)</span>
+              <textarea id="qrWaMsg" rows="3" maxlength="500"></textarea></label>
+            <p class="hint" data-i18n="qrWaHint"></p>
           </div>
           <div data-qr="wifi" hidden>
             <label class="field"><span data-i18n="qrSsid">Network name (SSID)</span>

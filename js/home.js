@@ -14,7 +14,7 @@ const EXTRA = {
   'buang-kosong/': 'blank empty page scan duplex delete kosong imbasan',
   'saiz-kertas/': 'resize page size a4 letter paper scale fit saiz kertas',
   'ekstrak-gambar/': 'extract images photos pictures from pdf jpg png keluarkan foto',
-  'kod-qr/': 'qr code barcode wifi link bank kod',
+  'kod-qr/': 'qr code barcode wifi link bank kod whatsapp wa',
   'bookmark-pdf/': 'outline table of contents toc navigation penanda jadual kandungan',
   'word-pdf/': 'docx xlsx doc xls microsoft office convert tukar',
   'kecilkan-pdf/': 'shrink size mb kb',

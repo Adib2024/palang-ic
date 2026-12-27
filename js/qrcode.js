@@ -8,9 +8,9 @@ import { download, shareOrDownload, formatSize, isPdf, safeName, openErrorKey } 
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
-const FIELDS = ['qrLink', 'qrText', 'qrSsid', 'qrWifiPass', 'qrBank', 'qrAcc', 'qrHolder', 'qrRefText'];
+const FIELDS = ['qrLink', 'qrText', 'qrWaPhone', 'qrWaMsg', 'qrSsid', 'qrWifiPass', 'qrBank', 'qrAcc', 'qrHolder', 'qrRefText'];
 // Passwords are not remembered.
-const KEEP = ['qrLink', 'qrText', 'qrSsid', 'qrBank', 'qrAcc', 'qrHolder', 'qrRefText'];
+const KEEP = ['qrLink', 'qrText', 'qrWaPhone', 'qrWaMsg', 'qrSsid', 'qrBank', 'qrAcc', 'qrHolder', 'qrRefText'];
 
 const settings = { type: 'link', ecc: 'M', colour: '#111827', size: '1024', mm: 30, pos: 'br', pages: 'first', ...store.load('qr', {}) };
 let qr = null;
@@ -22,6 +22,19 @@ const page = initPage(() => { if (ready) update(); });
 const tr = (key, vars) => t(page.lang(), key, vars);
 const setStatus = (msg) => { $('#status').textContent = msg || ''; };
 
+/**
+ * A phone number as wa.me wants it: digits with the country code. Malaysian
+ * numbers written the local way (012-345 6789) get 60 in front.
+ */
+export function waNumber(raw) {
+  let d = String(raw || '').replace(/[^\d+]/g, '');
+  if (d.startsWith('+')) d = d.slice(1);
+  else if (d.startsWith('00')) d = d.slice(2);
+  else if (d.startsWith('0')) d = `60${d.slice(1)}`;
+  d = d.replace(/\D/g, '');
+  return d.length >= 8 && d.length <= 15 ? d : '';
+}
+
 /** The text that goes into the code for the chosen type ('' if incomplete). */
 export function payload() {
   const v = (id) => $(`#${id}`).value.trim();
@@ -30,6 +43,12 @@ export function payload() {
     return !u ? '' : /^[a-z][a-z0-9+.-]*:/i.test(u) ? u : `https://${u}`;
   }
   if (settings.type === 'text') return $('#qrText').value;
+  if (settings.type === 'wa') {
+    const num = waNumber(v('qrWaPhone'));
+    if (!num) return '';
+    const msg = $('#qrWaMsg').value.trim();
+    return `https://wa.me/${num}${msg ? `?text=${encodeURIComponent(msg)}` : ''}`;
+  }
   if (settings.type === 'wifi') {
     if (!v('qrSsid')) return '';
     return wifiText({ ssid: v('qrSsid'), password: $('#qrWifiPass').value, auth: $('#qrWifiAuth').value, hidden: $('#qrWifiHidden').checked });
@@ -171,4 +190,4 @@ ready = true;
 update();
 
 // Exposed for the automated test only.
-window.__qr = { payload, buildPdf, settings, get qr() { return qr; } };
+window.__qr = { payload, waNumber, buildPdf, settings, get qr() { return qr; } };
