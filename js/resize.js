@@ -79,7 +79,9 @@ async function openFile(list) {
     const canvas = await renderPage(pg, 420 / Math.max(vp.width, vp.height));
     if (input) input.doc.destroy();
     input = { name: file.name, bytes, doc, pages: doc.numPages, first: { canvas, w: vp.width, h: vp.height } };
-    $('#fileName').value = `${safeName(file.name, 'dokumen')}-${settings.paper}`;
+    // Re-sizing a file this tool made: don't stack "-a4-letter".
+    const base = safeName(file.name, 'dokumen').replace(new RegExp(`-(${Object.keys(PAPERS).join('|')})$`), '');
+    $('#fileName').value = `${base}-${settings.paper}`;
     setStatus('');
   } catch (err) {
     input = null;

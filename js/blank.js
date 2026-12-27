@@ -78,7 +78,8 @@ async function openFile(list) {
     pages.forEach((p) => p.thumb && URL.revokeObjectURL(p.thumb));
     input = { name: file.name, bytes, doc, pages: doc.numPages };
     pages = [];
-    $('#fileName').value = `${safeName(file.name, 'dokumen')}-tanpa-kosong`;
+    const base = safeName(file.name, 'dokumen').replace(/-tanpa-kosong$/, '');
+    $('#fileName').value = `${base}-tanpa-kosong`;
     render();
     for (let i = 0; i < doc.numPages; i++) {
       if (gen !== scanning) return;
