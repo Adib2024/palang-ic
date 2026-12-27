@@ -244,6 +244,9 @@ async function openFile(list) {
     setStatus(failed.length ? `${failed[0].name}: ${tr(openErrorKey(failed[0].err))}` : tr('pdfOpenError'));
     return;
   }
+  // Forget the old pages before closing their document: a search started
+  // while the new file renders must not run on pages that no longer exist.
+  views = [];
   if (src) src.doc.destroy();
   [src] = sources;
   boxes = [];

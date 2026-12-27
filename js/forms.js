@@ -152,6 +152,7 @@ async function openFile(list) {
     setStatus(failed.length ? `${failed[0].name}: ${tr(openErrorKey(failed[0].err))}` : tr('pdfOpenError'));
     return;
   }
+  views = []; // the old pages belong to the document closed next
   if (src) src.doc.destroy();
   [src] = sources;
   fields = [];
