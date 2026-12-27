@@ -69,6 +69,7 @@ export const STRINGS = {
     isOver: 'Could not fit {limit}',
     isPngNote: 'PNG keeps transparent backgrounds but files are big. For small size limits, use JPG or WebP.',
     isSteps: 'Steps',
+    mergeMarks: 'Add a bookmark for each file',
     gsPaper: 'Choose paper',
     toolResizeTitle: 'Resize PDF Pages',
     toolResizeDesc: 'Put every page on A4, Letter or another paper size — sharp and centred.',

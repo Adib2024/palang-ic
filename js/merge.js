@@ -4,6 +4,7 @@
 import { initPage } from './page.js';
 import { t } from './i18n.js';
 import { formatSize, safeName, download, shareOrDownload, openErrorKey } from './pdf-kit.js';
+import * as store from './storage.js';
 import {
   openPdfs, createThumbQueue, card, iconButton, bindReorder, bindFileDrop, moveItem, buildFromPages,
 } from './pdf-pages.js';
@@ -151,7 +152,20 @@ function edited() {
 export async function buildOutput() {
   const list = outputList();
   if (!list.length || (files.length < 2 && !edited())) throw new Error('empty');
-  const bytes = await buildFromPages(list, new Map(files.map((f) => [f.id, f.bytes])));
+  let bytes = await buildFromPages(list, new Map(files.map((f) => [f.id, f.bytes])));
+  if ($('#mergeMarks').checked) {
+    // One bookmark where each file starts, named after the file, so the
+    // joined PDF can be navigated from the viewer's side panel.
+    const marks = [];
+    list.forEach((p, i) => {
+      if (i === 0 || list[i - 1].src !== p.src) {
+        const f = files.find((x) => x.id === p.src);
+        marks.push({ title: f.name.replace(/\.pdf$/i, ''), page: i, level: 0 });
+      }
+    });
+    const { writeOutline } = await import('./pdf-outline.js');
+    bytes = await writeOutline(bytes, marks, { openPanel: true });
+  }
   return new File([bytes], `${safeName($('#fileName').value, 'gabung')}.pdf`, { type: 'application/pdf' });
 }
 
@@ -200,4 +214,7 @@ ready = true;
 render();
 
 // Exposed for the automated test only.
+$('#mergeMarks').checked = !!store.load('mergeMarks', false);
+$('#mergeMarks').addEventListener('change', (e) => store.save('mergeMarks', e.target.checked));
+
 window.__merge = { get files() { return files; }, get pages() { return pages; }, setView, buildOutput, addFiles, whenIdle: () => thumbs.idle() };

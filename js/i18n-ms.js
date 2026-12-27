@@ -66,6 +66,7 @@ export default {
     isOver: 'Tidak dapat muat {limit}',
     isPngNote: 'PNG kekalkan latar lutsinar tetapi saiznya besar. Untuk had saiz kecil, guna JPG atau WebP.',
     isSteps: 'Langkah',
+    mergeMarks: 'Tambah bookmark untuk setiap fail',
     gsPaper: 'Pilih kertas',
     toolResizeTitle: 'Saiz Kertas PDF',
     toolResizeDesc: 'Letak setiap muka surat pada A4, Letter atau saiz kertas lain — tajam dan di tengah.',

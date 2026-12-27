@@ -158,6 +158,15 @@ async function diffBoxes({ before, after }) {
         assert.strictEqual(summary, '2 fail · 4 muka surat');
         assert.deepStrictEqual(mt.map((p) => p.first), ['C1', 'C2', 'A1', 'A2']);
       });
+      await page.check('#mergeMarks');
+      const marked = await save('#savePdf');
+      const outline = await page.evaluate(async (b64) => {
+        const { openForRender } = await import('/js/pdf-kit.js');
+        const doc = await openForRender(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+        const items = (await doc.getOutline()) || [];
+        return Promise.all(items.map(async (it) => [it.title, await doc.getPageIndex(it.dest[0])]));
+      }, marked.buf.toString('base64'));
+      check(`${label}: merge can add a bookmark where each file starts`, () => assert.deepStrictEqual(outline, [['c', 0], ['a', 2]]));
 
       /* ---------- Split ---------- */
       await page.goto(origin + '/pisah-pdf/');
