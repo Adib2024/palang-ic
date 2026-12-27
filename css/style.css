@@ -1536,3 +1536,13 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 }
 .drop-veil[hidden] { display: none; }
 .drop-veil p { margin: 0; padding: 16px 26px; border-radius: 16px; background: var(--surface); color: var(--text); font-size: 1.2rem; font-weight: 700; box-shadow: var(--shadow); }
+
+/* Unexpected error notice (js/page.js) */
+.error-toast {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 120; transform: translateX(-50%);
+  width: min(520px, calc(100vw - 24px)); padding: 14px 16px; border-radius: 16px;
+  background: var(--surface); color: var(--text); border: 1px solid #fecdd3; border-left: 5px solid #e11d48; box-shadow: var(--shadow-lg, var(--shadow));
+}
+.error-toast p { margin: 0 0 10px; font-weight: 600; }
+.error-toast-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+[data-theme="dark"] .error-toast { border-color: #7f1d1d; border-left-color: #fb7185; }

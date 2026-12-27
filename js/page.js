@@ -9,6 +9,7 @@ import { registerServiceWorker } from './pwa.js';
  */
 export function initPage(onLang) {
   let lang = store.load('lang', 'en') === 'ms' ? 'ms' : 'en';
+  watchErrors(() => lang);
   const sync = () => {
     applyI18n(document, lang);
     document.querySelectorAll('[data-lang]').forEach((b) => {
@@ -49,4 +50,48 @@ export function rememberTool() {
   if (!m || m[1] === 'kongsi' || m[1] === 'privasi' || !document.querySelector('.tool-hero')) return;
   const href = `${m[1]}/`;
   store.save('recent', [href, ...store.load('recent', []).filter((h) => h !== href)].slice(0, 6));
+}
+
+/**
+ * Something failed that the tool did not handle: say so (instead of a button
+ * that silently does nothing) and offer a reload. Errors from browser
+ * extensions, a cancelled share sheet and harmless layout warnings are ignored.
+ */
+function watchErrors(getLang) {
+  let shown = 0;
+  const show = () => {
+    if (Date.now() - shown < 8000 || document.querySelector('.error-toast')) return;
+    shown = Date.now();
+    import('./i18n.js').then(({ t }) => {
+      const box = document.createElement('div');
+      box.className = 'error-toast';
+      box.setAttribute('role', 'alert');
+      const msg = document.createElement('p');
+      msg.textContent = t(getLang(), 'errUnexpected');
+      const reload = document.createElement('button');
+      reload.type = 'button';
+      reload.className = 'btn primary';
+      reload.textContent = t(getLang(), 'errReload');
+      reload.addEventListener('click', () => location.reload());
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'btn';
+      close.textContent = t(getLang(), 'errDismiss');
+      close.addEventListener('click', () => box.remove());
+      const row = document.createElement('div');
+      row.className = 'error-toast-buttons';
+      row.append(reload, close);
+      box.append(msg, row);
+      document.body.appendChild(box);
+    }).catch(() => {});
+  };
+  const ignored = (err, file) => {
+    const name = err && err.name;
+    const text = String((err && err.message) || err || '');
+    if (name === 'AbortError' || name === 'NotAllowedError') return true;
+    if (/ResizeObserver loop|Script error\.?$/i.test(text)) return true;
+    return !!file && !file.startsWith(location.origin);
+  };
+  window.addEventListener('error', (e) => { if (e.error !== undefined && !ignored(e.error, e.filename)) show(); });
+  window.addEventListener('unhandledrejection', (e) => { if (!ignored(e.reason, '')) show(); });
 }

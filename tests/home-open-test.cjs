@@ -42,6 +42,23 @@ const serve = require('./serve.cjs');
       assert(imgTools.includes('kecil-gambar/') && !imgTools.includes('gabung-pdf/'), imgTools.join());
     });
     check('no page errors or CSP violations', () => assert.deepStrictEqual(errors, []));
+
+    // An error no tool handled shows a notice with Reload; a cancelled share does not.
+    const q = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await q.goto(origin + '/gabung-pdf/');
+    await q.evaluate(() => { Promise.reject(Object.assign(new Error('cancel'), { name: 'AbortError' })); });
+    await q.waitForTimeout(400);
+    const quiet = await q.$$eval('.error-toast', (x) => x.length);
+    await q.evaluate(() => { Promise.reject(new Error('boom')); });
+    await q.waitForSelector('.error-toast');
+    const text = await q.textContent('.error-toast');
+    await q.click('.error-toast .btn:not(.primary)');
+    const closed = await q.$$eval('.error-toast', (x) => x.length);
+    check('unexpected errors show a notice with Reload; cancelled shares stay quiet', () => {
+      assert.strictEqual(quiet, 0);
+      assert.match(text, /Something went wrong.*Reload/);
+      assert.strictEqual(closed, 0);
+    });
     console.log(results.join('\n'));
     console.log(`\nAll ${results.length} checks passed.`);
   } catch (err) {
