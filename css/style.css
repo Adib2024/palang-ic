@@ -1560,3 +1560,5 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 /* "New" badge: the same pill, in the brand colour rather than the group's. */
 .new-badge { background: var(--accent); color: #fff; }
 :root:not([data-theme="dark"]) .new-badge { color: #fff; }
+/* Dark theme: the lighter accent needs dark text to stay above 4.5:1. */
+[data-theme="dark"] .new-badge { color: #0b1020; }
