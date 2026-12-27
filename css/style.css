@@ -1546,3 +1546,8 @@ body.has-float-bar .site-footer { padding-bottom: 84px; }
 .error-toast p { margin: 0 0 10px; font-weight: 600; }
 .error-toast-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
 [data-theme="dark"] .error-toast { border-color: #7f1d1d; border-left-color: #fb7185; }
+
+/* ---------- Resize PDF Pages ---------- */
+.rs-preview { margin: 14px 0 0; display: grid; justify-items: center; gap: 8px; padding: 16px; border-radius: 14px; background: color-mix(in srgb, var(--tone-bg, var(--accent-soft)) 50%, var(--surface)); }
+.rs-preview canvas { max-width: 100%; height: auto; }
+.rs-preview figcaption { margin: 0; text-align: center; }

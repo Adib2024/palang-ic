@@ -310,3 +310,7 @@ ICONS.update({
 ICONS.update({
  'blank': '<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9.5 12.5 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
 })
+
+ICONS.update({
+ 'paper': '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="10" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 3v18M15.5 4.5 17 3l1.5 1.5M15.5 19.5 17 21l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 9h4M7 12h4M7 15h2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
+})

@@ -17,6 +17,7 @@
 | **Watermark PDF**: teks atau gambar, 9 kedudukan atau mozaik / text or image, 9 positions or mosaic | ✅ `watermark-pdf/` |
 | **Nombor Muka Surat / Page Numbers** | ✅ `nombor-pdf/` |
 | **Potong PDF / Crop PDF** | ✅ `potong-pdf/` |
+| **Saiz Kertas PDF / Resize PDF Pages**: semua muka surat ke A4/A5/A3/Letter/Legal, tajam, jidar pilihan / every page on one paper size, sharp, optional margins | ✅ `saiz-kertas/` |
 | **Buang Muka Surat Kosong / Remove Blank Pages**: kesan muka surat kosong (imbasan dua muka), semak, simpan / finds empty pages in scans, check, save | ✅ `buang-kosong/` |
 | **Bookmark PDF**: jadual kandungan yang boleh diklik, dicadang dari tajuk, boleh disunting / clickable table of contents, suggested from headings, editable | ✅ `bookmark-pdf/` |
 | **Edit PDF**: teks, gambar, kotak, bulatan, garis, lukisan, highlight / text, images, shapes, drawing, highlight | ✅ `edit-pdf/` |
@@ -261,6 +262,7 @@ js/collage.js                                   Photo Collage (several photos pe
 js/flatten.js, pdf-flatten.js                   Flatten PDF (form fields, annotation appearances, picture mode)
 js/undo.js                                      undo/redo steps + buttons for the page editors
 js/office2pdf.js, office-read.js, office-layout.js, unzip.js   Word/Excel → PDF (read OOXML, lay out with pdf-lib)
+js/resize.js, resize-core.js                    Resize PDF Pages (vector, keeps rotation)
 js/blank.js                                     Remove Blank Pages (ink share + text check)
 js/bookmarks.js, pdf-outline.js                 Bookmark PDF (read/suggest/write outlines)
 js/qr.js, qrcode.js                             QR Code Maker (own QR encoder, PNG/SVG/PDF)

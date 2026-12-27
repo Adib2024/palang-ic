@@ -12,6 +12,7 @@ const EXTRA = {
   'kecil-gambar/': 'resize shrink photo jpg png webp kb mb',
   'tukar-gambar/': 'convert heic iphone jpg png webp format',
   'buang-kosong/': 'blank empty page scan duplex delete kosong imbasan',
+  'saiz-kertas/': 'resize page size a4 letter paper scale fit saiz kertas',
   'kod-qr/': 'qr code barcode wifi link bank kod',
   'bookmark-pdf/': 'outline table of contents toc navigation penanda jadual kandungan',
   'word-pdf/': 'docx xlsx doc xls microsoft office convert tukar',

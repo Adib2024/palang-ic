@@ -2,7 +2,7 @@
 
 Renamed from DokuJaga to **Pagewise** (Nov 2026, owner's choice). Internal ids keep the old name on purpose — `dokujaga-vNN` caches, `dokujaga:saved` events, the `dokujaga-handoff` IndexedDB and `palangic:` storage keys — so users' offline cache and saved settings survive; don't rename them.
 
-Privacy-first document tools for Malaysians: 34 tools on the dashboard (Palang IC, PDF, image and Office tools), plus Advanced mode (workflows), a share-target page (`kongsi/`) and a privacy page (`privasi/`).
+Privacy-first document tools for Malaysians: 35 tools on the dashboard (Palang IC, PDF, image and Office tools), plus Advanced mode (workflows), a share-target page (`kongsi/`) and a privacy page (`privasi/`).
 Live: https://adib2024.github.io/palang-ic/ (GitHub Pages from `main`).
 
 ## Hard rules (never break)
@@ -26,7 +26,7 @@ Live: https://adib2024.github.io/palang-ic/ (GitHub Pages from `main`).
   `js/batch.js`, `js/handoff.js`, `js/continue.js`, `js/pdf-stamps.js`, `js/ocr-core.js`, `js/fonts.js`.
 - Per-tool scripts worth knowing: `js/imgsmall.js` (live compress, presets, crop/compare dialogs), `js/passport.js`, `js/imgconvert.js`,
   `js/office2pdf.js` + `office-read.js` + `office-layout.js` + `unzip.js` (Word/Excel → PDF), `js/pdf2office.js` (PDF → Office),
-  `js/pdf-meta.js` (remove metadata), `js/qr.js` (own QR encoder) + `js/qrcode.js`, `js/pdf-outline.js` + `js/bookmarks.js` (PDF bookmarks), `js/blank.js` (remove blank pages), `js/imgnote.js` (notes/arrows/highlights on a photo), `js/collage.js` (photos per A4 page), `js/pdf-flatten.js`, `js/undo.js` (undo/redo for Sign/Redact/workflows), `js/heic-worker.js` (libheif).
+  `js/pdf-meta.js` (remove metadata), `js/qr.js` (own QR encoder) + `js/qrcode.js`, `js/pdf-outline.js` + `js/bookmarks.js` (PDF bookmarks), `js/blank.js` (remove blank pages), `js/resize.js` + `resize-core.js` (paper size), `js/imgnote.js` (notes/arrows/highlights on a photo), `js/collage.js` (photos per A4 page), `js/pdf-flatten.js`, `js/undo.js` (undo/redo for Sign/Redact/workflows), `js/heic-worker.js` (libheif).
 - `vendor/` is filled by `.github/workflows/vendor.yml` (pdf-lib, pdf.js, tesseract, fontkit, libheif, fonts) — don't hand-edit; run it from the Actions tab (workflow_dispatch). No npm access in the cloud sandbox.
 - `sw.js`: network-first app cache `dokujaga-vNN` (bump on every release) + `ASSETS` list (**add every new js file / page**).
 

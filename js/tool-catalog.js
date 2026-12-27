@@ -11,6 +11,7 @@ export const CATALOG = [
   { href: 'ratakan-pdf/', key: 'toolFlatTitle', accepts: 'pdf', max: 1 },
   { href: 'bookmark-pdf/', key: 'toolBmTitle', accepts: 'pdf', max: 1 },
   { href: 'buang-kosong/', key: 'toolBlankTitle', accepts: 'pdf', max: 1 },
+  { href: 'saiz-kertas/', key: 'toolResizeTitle', accepts: 'pdf', max: 1 },
   { href: 'gambar-pasport/', key: 'toolPassportTitle', accepts: 'image', max: 1 },
   { href: 'tukar-gambar/', key: 'toolImgConvTitle', accepts: 'image', max: 99 },
   { href: 'nota-gambar/', key: 'toolNoteTitle', accepts: 'image', max: 1 },

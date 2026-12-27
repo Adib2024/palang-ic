@@ -53,6 +53,7 @@ const LOADED = [
   ['lindungi-pdf/', '#pickFiles', 'pdf'],
   ['pdf-word/', '#pickFiles', 'pdf'],
   ['buang-kosong/', '#pickFiles', 'pdf'],
+  ['saiz-kertas/', '#pickFiles', 'pdf'],
   ['bookmark-pdf/', '#pickFiles', 'pdf'],
 ];
 
