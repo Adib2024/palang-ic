@@ -171,6 +171,35 @@ async function pixelDiff({ a, b }) {
         assert.match(ci.pages[1].text, /2 \/ 2/);
       });
 
+      /* ---------- "Scanned document": remove blanks, A4, compress ---------- */
+      await reset();
+      await page.click('[data-tpl="scan"]');
+      const scanSteps = await page.evaluate(() => window.__wf.steps.map((s) => s.type));
+      const letter = await page.evaluate(async () => {
+        const L = await import('/vendor/pdf-lib/pdf-lib.esm.min.js');
+        const d = await L.PDFDocument.create();
+        const f = await d.embedFont(L.StandardFonts.HelveticaBold);
+        d.addPage([612, 792]).drawText('MUKA SATU', { x: 72, y: 700, size: 40, font: f });
+        d.addPage([612, 792]);
+        d.addPage([612, 792]).drawText('MUKA TIGA', { x: 72, y: 700, size: 40, font: f });
+        const by = await d.save();
+        let t = '';
+        for (let i = 0; i < by.length; i += 0x8000) t += String.fromCharCode(...by.subarray(i, i + 0x8000));
+        return btoa(t);
+      });
+      await page.setInputFiles('#pickFiles', [pdf('imbasan-letter.pdf', letter)]);
+      await runAndWait();
+      const scanned = await save();
+      const sizes = await page.evaluate(async (b64) => {
+        const L = await import('/vendor/pdf-lib/pdf-lib.esm.min.js');
+        const d = await L.PDFDocument.load(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)));
+        return d.getPages().map((p) => { const z = p.getSize(); return [Math.round(z.width), Math.round(z.height)]; });
+      }, scanned.b64);
+      check(`${label}: "Scanned document" drops the blank page and puts the rest on A4`, () => {
+        assert.deepStrictEqual(scanSteps, ['blank', 'resize', 'compress']);
+        assert.deepStrictEqual(sizes, [[595, 842], [595, 842]]);
+      });
+
       /* ---------- OCR step (after Compress, so the text layer survives) ---------- */
       await reset();
       await page.click('[data-tpl="blank"]');

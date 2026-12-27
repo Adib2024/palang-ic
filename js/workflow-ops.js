@@ -12,14 +12,18 @@ const stampsMod = lazy(() => import('./pdf-stamps.js'));
 const watermarkMod = lazy(() => import('./watermark.js'));
 const securityMod = lazy(() => Promise.all([import('./pdf-security.js'), import('./pdf-crypto.js')]));
 const ocrMod = lazy(() => import('./ocr-core.js'));
+const blankMod = lazy(() => import('./blank-core.js'));
+const resizeMod = lazy(() => import('./resize-core.js'));
 
 /** Step types, in the order offered in the "add step" menu. */
-export const STEP_TYPES = ['palang', 'place', 'watermark', 'pagenum', 'rotate', 'compress', 'ocr', 'protect'];
+export const STEP_TYPES = ['palang', 'place', 'blank', 'resize', 'watermark', 'pagenum', 'rotate', 'compress', 'ocr', 'protect'];
 
 /** Default options per step type. */
 export const DEFAULTS = {
   palang: { who: '', lang: 'ms', date: true, corner: 'tl', color: 'black' },
   place: {},
+  blank: { sens: 'normal' },
+  resize: { paper: 'a4', orient: 'auto', fit: 'fit', margin: 0 },
   watermark: { text: 'SALINAN', color: 'red', opacity: 30, layout: 'center' },
   pagenum: { pos: 'bc', format: 'nOfTotal' },
   rotate: { deg: 90 },
@@ -50,6 +54,16 @@ export const TEMPLATES_WF = [
     ],
   },
   {
+    // Double-sided scans: drop the empty backs, put everything on A4, and
+    // keep it small enough for a portal upload.
+    id: 'scan', icon: 'scan',
+    steps: [
+      { type: 'blank', opts: { sens: 'normal' } },
+      { type: 'resize', opts: { paper: 'a4', orient: 'auto', fit: 'fit', margin: 0 } },
+      { type: 'compress', opts: { level: 'medium', limit: 2 * 1024 * 1024 } },
+    ],
+  },
+  {
     id: 'copy', icon: 'watermark',
     steps: [
       { type: 'watermark', opts: { ...DEFAULTS.watermark } },
@@ -66,7 +80,9 @@ export const TEMPLATES_WF = [
 export function normalize(steps) {
   // OCR runs after the other steps: compressing re-draws pages as pictures
   // and would drop the text layer.
-  const rank = (s) => ({ palang: 0, ocr: 1.5, protect: 2 }[s.type] ?? 1);
+  // Blank pages go before anything that numbers or stamps pages; the paper
+  // size is set before stamps so they land on the final sheet.
+  const rank = (s) => ({ palang: 0, blank: 0.5, resize: 0.6, ocr: 1.5, protect: 2 }[s.type] ?? 1);
   return steps.map((s, i) => [s, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([s]) => s);
 }
 
@@ -200,6 +216,36 @@ export async function compress(bytes, o, onProgress = () => {}) {
   }
 }
 
+/** Remove blank pages (always keeps at least one page). */
+export async function blank(bytes, o, onProgress = () => {}) {
+  const { measurePage, isBlank } = await blankMod();
+  const doc = await openForRender(bytes);
+  const keep = [];
+  try {
+    for (let i = 1; i <= doc.numPages; i++) {
+      onProgress(i / doc.numPages);
+      const pg = await doc.getPage(i);
+      const m = await measurePage(pg);
+      m.canvas.width = m.canvas.height = 0;
+      pg.cleanup();
+      if (!isBlank(m, o.sens)) keep.push(i - 1);
+    }
+  } finally {
+    doc.destroy();
+  }
+  if (!keep.length || keep.length === doc.numPages) return bytes;
+  const L = await loadPdfLib();
+  const src = await loadForEdit(bytes, { updateMetadata: false });
+  const out = await L.PDFDocument.create();
+  (await out.copyPages(src, keep)).forEach((p) => out.addPage(p));
+  return out.save();
+}
+
+/** Put every page on one paper size. */
+export async function resize(bytes, o) {
+  return (await resizeMod()).resizePdf(bytes, o);
+}
+
 /** Lock with a password (AES-256). */
 export async function protect(bytes, o) {
   if (!o.password) throw new Error('nopassword');
@@ -226,6 +272,8 @@ export function runStep(step, bytes, onProgress) {
     case 'watermark': return watermark(bytes, step.opts);
     case 'pagenum': return pagenum(bytes, step.opts);
     case 'rotate': return rotate(bytes, step.opts);
+    case 'blank': return blank(bytes, step.opts, onProgress);
+    case 'resize': return resize(bytes, step.opts);
     case 'compress': return compress(bytes, step.opts, onProgress);
     case 'ocr': return ocr(bytes, step.opts, onProgress);
     case 'protect': return protect(bytes, step.opts);

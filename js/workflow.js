@@ -282,6 +282,16 @@ function stepForm(step) {
         field('wfFormat', select(o.format, [['n', '1, 2, 3'], ['nOfTotal', '1 / 10']], set('format'))),
       );
       break;
+    case 'blank':
+      wrap.append(field('blSens', select(o.sens, [['strict', tr('blStrict')], ['normal', tr('blNormal')], ['loose', tr('blLoose')]], set('sens'))));
+      break;
+    case 'resize':
+      wrap.append(
+        field('rsPaper', select(o.paper, [['a4', 'A4'], ['a5', 'A5'], ['a3', 'A3'], ['letter', 'Letter'], ['legal', 'Legal']], set('paper'))),
+        field('rsOrient', select(o.orient, [['auto', tr('rsAuto')], ['portrait', tr('rsPortrait')], ['landscape', tr('rsLandscape')]], set('orient'))),
+        field('rsMargin', select(o.margin, [[0, tr('rsNone')], [5, '5 mm'], [10, '10 mm'], [15, '15 mm']], (v) => set('margin')(Number(v)))),
+      );
+      break;
     case 'rotate':
       wrap.append(field('wfDeg', select(o.deg, [[90, '90° ⟳'], [180, '180°'], [270, '90° ⟲']], (v) => set('deg')(Number(v)))));
       break;

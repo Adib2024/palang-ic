@@ -3,19 +3,14 @@
 // Pages are rendered and measured in this tab; nothing is uploaded.
 import { initPage } from './page.js';
 import { t } from './i18n.js';
-import { openForRender, renderPage, isPdf, formatSize, safeName, download, shareOrDownload, openErrorKey } from './pdf-kit.js';
+import { openForRender, isPdf, formatSize, safeName, download, shareOrDownload, openErrorKey } from './pdf-kit.js';
 import { card, bindFileDrop, buildFromPages } from './pdf-pages.js';
 import * as store from './storage.js';
+import { measurePage, isBlank as isBlankAt } from './blank-core.js';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 
-/** Ink share (dark pixels) and characters of text allowed on a "blank" page. */
-export const LEVELS = {
-  strict: { ink: 0.0006, chars: 0 },
-  normal: { ink: 0.004, chars: 3 }, // a lone page number still counts as blank
-  loose: { ink: 0.015, chars: 12 }, // faint bleed-through, "Page 4 of 9"
-};
 const settings = { sens: 'normal', ...store.load('blank', {}) };
 
 let input = null; // {name, bytes, doc, pages}
@@ -28,38 +23,7 @@ const page = initPage(() => { if (ready) render(); });
 const tr = (key, vars) => t(page.lang(), key, vars);
 const setStatus = (msg) => { $('#status').textContent = msg || ''; };
 
-/**
- * Share of "ink" on a rendered page: pixels clearly darker than the paper.
- * The outer 6% is ignored (scanner edges, punch holes, shadows) and the
- * paper tone is taken from the page itself so grey scans still read as empty.
- */
-export function inkShare(canvas) {
-  const { width: w, height: h } = canvas;
-  const data = canvas.getContext('2d').getImageData(0, 0, w, h).data;
-  const mx = Math.floor(w * 0.06);
-  const my = Math.floor(h * 0.06);
-  const hist = new Uint32Array(256);
-  const lum = new Uint8Array((w - 2 * mx) * (h - 2 * my));
-  let k = 0;
-  for (let y = my; y < h - my; y++) {
-    for (let x = mx; x < w - mx; x++) {
-      const i = (y * w + x) * 4;
-      const l = (data[i] * 299 + data[i + 1] * 587 + data[i + 2] * 114) / 1000 | 0;
-      lum[k++] = l;
-      hist[l]++;
-    }
-  }
-  // Paper = the median brightness; ink = anything well below it.
-  let acc = 0;
-  let paper = 255;
-  for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc >= k / 2) { paper = v; break; } }
-  const cut = Math.min(200, paper - 55);
-  let dark = 0;
-  for (let i = 0; i < k; i++) if (lum[i] < cut) dark++;
-  return k ? dark / k : 0;
-}
-
-const isBlank = (p) => { const L = LEVELS[settings.sens] || LEVELS.normal; return p.ink <= L.ink && p.chars <= L.chars; };
+const isBlank = (p) => isBlankAt(p, settings.sens);
 
 function applyLevel() {
   pages.forEach((p) => { p.remove = isBlank(p); });
@@ -85,11 +49,7 @@ async function openFile(list) {
       if (gen !== scanning) return;
       setStatus(tr('blScanning', { i: i + 1, n: doc.numPages }));
       const pg = await doc.getPage(i + 1);
-      const text = await pg.getTextContent().catch(() => ({ items: [] }));
-      const chars = text.items.reduce((n, it) => n + (it.str || '').replace(/\s+/g, '').length, 0);
-      const vp = pg.getViewport({ scale: 1 });
-      const canvas = await renderPage(pg, 260 / vp.width);
-      const ink = inkShare(canvas);
+      const { ink, chars, canvas } = await measurePage(pg);
       const thumb = await new Promise((r) => canvas.toBlob((b) => r(b ? URL.createObjectURL(b) : ''), 'image/jpeg', 0.75));
       pg.cleanup();
       const p = { index: i, ink, chars, thumb, remove: false };
